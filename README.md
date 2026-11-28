@@ -33,22 +33,21 @@ interact with reality, move beyond the screen, and act in the physical world.
 
 `lib/assets.ts` is the only place media is referenced. Each film ships as:
 
-- `public/assets/videos/<name>.webm` and `<name>.mp4` (720p desktop, ~1.5–3 MB)
-- `public/assets/videos/<name>-mobile.mp4` (480p, ~0.5–1.3 MB)
+- `public/assets/videos/<name>.mp4` (720p H.264 with original sound, ~3–5 MB)
+- `public/assets/videos/<name>-mobile.mp4` (480p with sound, ~0.9–2 MB)
 - `public/assets/images/<name>.jpg` and `<name>-mobile.jpg` (poster and fallback still)
 
-Videos are muted, lazy-loaded, play only while on screen, and fall back to the poster still when autoplay is
+Videos load only when near the screen, play only while on screen, start muted (the nav has a Sound switch), open full-screen via "Watch the film", and fall back to the poster still when autoplay is
 blocked or the visitor prefers reduced motion.
 
 **Adding the robotics film:** encode `06-embodied-intelligence` the same way, set `ready: true` in
-`lib/assets.ts`, and swap the `<Embodied />` placeholder for a `<Chapter>` (see `app/page.tsx`).
+`lib/assets.ts`, and swap the `<Embodied />` placeholder for a `<Cinema>` (see `app/page.tsx`).
 
 Re-encode a source clip:
 
 ```bash
-ffmpeg -i in.mp4 -an -vf scale=1280:720 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart out.mp4
-ffmpeg -i in.mp4 -an -vf scale=1280:720 -c:v libvpx-vp9 -crf 36 -b:v 0 -row-mt 1 out.webm
-ffmpeg -i in.mp4 -an -vf scale=854:480 -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart out-mobile.mp4
+ffmpeg -i in.mp4 -vf scale=1280:720 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -g 48 -c:a aac -b:a 128k -movflags +faststart out.mp4
+ffmpeg -i in.mp4 -vf scale=854:480 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -g 48 -c:a aac -b:a 96k -movflags +faststart out-mobile.mp4
 ffmpeg -ss 0.4 -i in.mp4 -frames:v 1 -q:v 3 poster.jpg
 ```
 

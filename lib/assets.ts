@@ -1,9 +1,12 @@
 /**
  * CHIWIQ — central media manifest.
  *
+ * Films are H.264 MP4 with their original soundtrack (AAC). H.264 is decoded in
+ * hardware on practically every device, which keeps playback smooth.
+ *
  * Every film and still on the site is referenced from HERE only. To replace a
  * clip: export it with the same base name into /public/assets/videos (desktop
- * .mp4 + .webm, plus -mobile.mp4) and a poster into /public/assets/images,
+ * .mp4 plus -mobile.mp4) and a poster into /public/assets/images,
  * then keep or flip `ready`. No component changes are needed.
  */
 
@@ -66,7 +69,6 @@ export const films = {
 
 export const filmSources = (f: Film) => ({
   mp4: `/assets/videos/${f.name}.mp4`,
-  webm: `/assets/videos/${f.name}.webm`,
   mobile: `/assets/videos/${f.name}-mobile.mp4`,
   poster: `/assets/images/${f.name}.jpg`,
   posterMobile: `/assets/images/${f.name}-mobile.jpg`,

@@ -64,53 +64,80 @@ h1, h2, h3 {
   text-transform: uppercase;
 }
 
-/* Fine film grain */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  pointer-events: none;
-  z-index: 70;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 1.2s steps(6) infinite;
+/* ---------- Cinema mode ----------
+ * --band is the picture height (widescreen, 2.39:1, clamped so text always fits);
+ * --bar is each letterbox bar. Text lives only in the bars. */
+:root {
+  --band: clamp(50svh, calc(100vw / 2.39), calc(100svh - 330px));
+  --bar-top: calc((100svh - var(--band)) * 0.36);
+  --bar-bottom: calc((100svh - var(--band)) * 0.64);
 }
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-3%, 2%); }
-  50% { transform: translate(2%, -3%); }
-  75% { transform: translate(-2%, -1%); }
-  100% { transform: translate(0, 0); }
+@media (max-width: 768px) {
+  :root {
+    --band: calc(100vw / 1.15);
+    --bar-top: 136px;
+    --bar-bottom: calc(100svh - var(--band) - var(--bar-top));
+  }
 }
 
-/* ---------- Scroll-driven chapter mechanics (driven by --p / --e from JS) ---------- */
-
-.frame {
-  /* --e: 0 = inset window, 1 = full bleed */
-  clip-path: inset(
-    calc((1 - var(--e, 1)) * 16vh) calc((1 - var(--e, 1)) * 14vw)
-      round calc((1 - var(--e, 1)) * 28px)
-  );
-  will-change: clip-path;
-}
-.frame video,
-.frame img.poster {
-  transform: scale(calc(1.18 - var(--e, 1) * 0.18 + var(--z, 0) * 0.06));
+.cinema-bar,
+.cinema-bar-static {
   will-change: transform;
 }
-
-/* word-by-word reveal: each word has --i (start point, 0..1) */
-.word {
-  display: inline-block;
-  opacity: clamp(0.08, calc((var(--p, 1) - var(--i, 0)) * 12), 1);
-  transform: translateY(calc(clamp(0, (var(--i, 0) + 0.08 - var(--p, 1)) * 10, 1) * 0.25em));
-  transition: opacity 0.15s linear;
+.cinema-top,
+.cinema-bar-static.top-0 { height: var(--bar-top); }
+.cinema-bottom,
+.cinema-bar-static.bottom-0 { height: var(--bar-bottom); }
+/* Centre the full-screen film on the picture band between uneven bars. */
+.film-center {
+  position: absolute;
+  inset-inline: 0;
+  top: calc((var(--bar-top) - var(--bar-bottom)) / 2);
+  height: 100svh;
+}
+.bar-title {
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.cinema-bottom,
+.cinema-bar-static.bottom-0 {
+  overflow: hidden;
 }
 
-.fade-in-late {
-  opacity: clamp(0, calc((var(--p, 1) - var(--at, 0.6)) * 8), 1);
-  transform: translateY(calc(clamp(0, (var(--at, 0.6) + 0.12 - var(--p, 1)) * 8, 1) * 24px));
+.cinema .cinema-top { transform: translateY(-100%); }
+.cinema .cinema-bottom { transform: translateY(100%); }
+.cinema .cinema-film { transform: scale(1.12); }
+.cinema .cinema-shade { opacity: 1; }
+.cinema .cinema-line { opacity: 0; transform: translateY(24px); }
+
+.cinema .cinema-top,
+.cinema .cinema-bottom,
+.cinema .cinema-film,
+.cinema .cinema-shade,
+.cinema .cinema-line {
+  transition: transform 1.3s cubic-bezier(.7, 0, .15, 1), opacity 1.1s cubic-bezier(.4, 0, .2, 1);
 }
+.cinema .cinema-film { transition-duration: 2.2s; transition-timing-function: cubic-bezier(.2, .7, .1, 1); will-change: transform; }
+.cinema .cinema-line { transition-delay: .45s; }
+
+.cinema.is-on .cinema-top,
+.cinema.is-on .cinema-bottom { transform: translateY(0); }
+.cinema.is-on .cinema-film { transform: scale(1); }
+.cinema.is-on .cinema-shade { opacity: 0; }
+.cinema.is-on .cinema-line { opacity: 1; transform: none; }
+
+/* The opening knockout: a dark plate multiplied over the film, white letters let it through. */
+.knockout {
+  background: #050505;
+  mix-blend-mode: multiply;
+}
+
+/* Sound equaliser */
+@keyframes eq {
+  0%, 100% { height: 3px; }
+  50% { height: 12px; }
+}
+.eq { animation: eq 0.9s ease-in-out infinite; }
 
 /* Lime corner brackets — the "signal" device */
 .brackets {
@@ -190,9 +217,9 @@ h1, h2, h3 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .frame { clip-path: none; }
-  .frame video, .frame img.poster { transform: none; }
-  .word, .fade-in-late { opacity: 1; transform: none; }
+  .cinema .cinema-top, .cinema .cinema-bottom, .cinema .cinema-film { transform: none; }
+  .cinema .cinema-shade { opacity: 0; }
+  .cinema .cinema-line { opacity: 1; transform: none; }
 }
 
 :focus-visible {

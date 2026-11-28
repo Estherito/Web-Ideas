@@ -1,87 +1,96 @@
 "use client";
 import { useRef } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { films } from "@/lib/assets";
-import { useScrollVars } from "@/lib/scroll";
+import { useMedia } from "@/lib/media";
+import { easeInOut, range, useProgress } from "@/lib/progress";
 import Film from "@/components/ui/Film";
 
 /**
- * Chapter 01 — Intelligent world.
- * Opens full-bleed. As the visitor scrolls, the city contracts into a window
- * on Whiteout and the headline hands over to the promise.
+ * Opening. The city film plays *inside* the letters of CHIWIQ. Scrolling pushes
+ * the camera through the letters until the film fills the screen, then the
+ * letterbox bars close in carrying the opening question.
+ * Everything animated here is transform/opacity on a handful of layers.
  */
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
-  useScrollVars(ref, 0.32, true, (_p, e) => (e < 0.85 ? "light" : "dark"));
+  const mask = useRef<HTMLDivElement>(null);
+  const hint = useRef<HTMLDivElement>(null);
+  const top = useRef<HTMLDivElement>(null);
+  const bottom = useRef<HTMLDivElement>(null);
+  const film = useRef<HTMLDivElement>(null);
+  const { openTheater } = useMedia();
+
+  useProgress(ref, (p) => {
+    const z = easeInOut(range(p, 0, 0.42));
+    if (mask.current) {
+      mask.current.style.transform = `scale(${1 + Math.pow(z, 2.2) * 38})`;
+      mask.current.style.opacity = String(1 - range(p, 0.26, 0.42));
+      mask.current.style.visibility = p > 0.43 ? "hidden" : "visible";
+    }
+    if (film.current) film.current.style.transform = `scale(${1.25 - z * 0.25})`;
+    if (hint.current) hint.current.style.opacity = String(1 - range(p, 0, 0.08));
+    const b = easeInOut(range(p, 0.48, 0.7));
+    if (top.current) top.current.style.transform = `translateY(${(b - 1) * 100}%)`;
+    if (bottom.current) bottom.current.style.transform = `translateY(${(1 - b) * 100}%)`;
+  });
 
   return (
-    <section ref={ref} data-tone="dark" id="top" aria-labelledby="hero-h" className="relative h-[240vh] bg-whiteout">
+    <section ref={ref} id="top" data-tone="dark" aria-labelledby="hero-h" className="relative h-[330vh] bg-stone">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        {/* the world */}
-        <div className="frame absolute inset-0">
-          <Film film={films.intelligentWorld} eager position="40% 50%" />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone via-stone/20 to-stone/40" />
-          <div className="sweep pointer-events-none absolute inset-x-0 top-0 h-px bg-lime shadow-[0_0_24px_4px_rgba(200,240,60,0.5)]" />
+        <div ref={film} className="film-center will-change-transform" style={{ transform: "scale(1.25)" }}>
+          <Film film={films.intelligentWorld} eager position="45% 45%" />
         </div>
 
-        {/* phase 1 — the question */}
-        <div
-          className="absolute inset-x-0 bottom-0 px-5 pb-10 md:px-10 md:pb-14"
-          style={{ opacity: "calc(1 - var(--p, 0) * 4)", transform: "translateY(calc(var(--p, 0) * -120px))" }}
-        >
-          <div className="mx-auto flex max-w-[1680px] flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-            <h1 id="hero-h" className="display text-[15vw] text-whiteout md:text-[9.5vw] lg:text-[8.2vw]">
-              <span className="block overflow-hidden pb-[0.06em]">
-                <span className="rise block" style={{ animationDelay: "0.2s" }}>
-                  What if you knew
-                </span>
-              </span>
-              <span className="block overflow-hidden pb-[0.06em]">
-                <span className="rise block" style={{ animationDelay: "0.35s" }}>
-                  before it <span className="text-lime">happened?</span>
-                </span>
-              </span>
+        {/* the knockout: dark plate with letters the film shows through */}
+        <div ref={mask} className="knockout absolute inset-0 flex items-center justify-center will-change-transform" style={{ transformOrigin: "47.5% 50%" }} aria-hidden>
+          <span className="display select-none text-[27vw] leading-none tracking-[-0.06em] text-white">CHIWIQ</span>
+        </div>
+
+        <div ref={hint} className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 pb-10 text-center">
+          <p className="mono text-[11px] text-whiteout/70">Intelligence Without Limits</p>
+          <div className="h-12 w-px overflow-hidden bg-whiteout/20">
+            <div className="h-5 w-px animate-[drop_1.8s_ease-in-out_infinite] bg-lime" />
+          </div>
+        </div>
+
+        {/* letterbox: the opening question */}
+        <div ref={top} className="cinema-bar-static absolute inset-x-0 top-0 z-10 flex items-end bg-stone" style={{ transform: "translateY(-100%)" }}>
+          <div className="mx-auto flex w-full max-w-[1680px] items-center justify-between px-5 pb-4 md:px-10 md:pb-5">
+            <div className="mono flex items-center gap-3 text-[11px]">
+              <span className="text-lime">01</span>
+              <span className="h-px w-10 bg-whiteout/30" />
+              <span className="text-whiteout/70">Intelligent world</span>
+            </div>
+            <span className="mono hidden text-[10px] text-whiteout/45 md:inline">6.5244° N · 3.3792° E</span>
+          </div>
+        </div>
+        <div ref={bottom} className="cinema-bar-static absolute inset-x-0 bottom-0 z-10 bg-stone" style={{ transform: "translateY(100%)" }}>
+          <div className="mx-auto grid w-full max-w-[1680px] gap-4 px-5 pt-5 md:grid-cols-[1.35fr_1fr] md:items-start md:gap-12 md:px-10 md:pt-7">
+            <h1 id="hero-h" className="display bar-title text-[8.4vw] text-whiteout md:text-[3.3vw]">
+              What if you knew before it <span className="text-lime">happened?</span>
             </h1>
-            <div className="flex max-w-sm flex-col gap-6 lg:pb-4">
-              <p className="text-lg leading-relaxed text-whiteout/80">
-                CHIWIQ builds intelligence that helps people understand their operations, prevent avoidable losses and act
-                earlier.
+            <div className="flex flex-col gap-4">
+              <p className="max-w-lg text-sm leading-relaxed text-whiteout/70 md:text-[15px]">
+                Intelligence that helps you protect what matters: understand your operations, prevent avoidable losses and
+                act earlier.
               </p>
               <div className="flex flex-wrap gap-3">
-                <a href="#products" className="mono group inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 text-[11px] font-medium text-stone">
-                  CROP &amp; CIRP <ArrowUpRight size={14} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <a href="#products" className="mono inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2.5 text-[10px] text-stone">
+                  CROP &amp; CIRP <ArrowUpRight size={13} />
                 </a>
-                <a href="#story" className="mono inline-flex items-center gap-2 rounded-full border border-whiteout/40 px-5 py-3 text-[11px] text-whiteout backdrop-blur transition hover:border-whiteout">
-                  Begin the story <ArrowDown size={14} />
-                </a>
+                <button
+                  onClick={() => openTheater(films.intelligentWorld)}
+                  className="mono inline-flex items-center gap-2 rounded-full border border-whiteout/25 py-2 pr-4 pl-2 text-[10px] text-whiteout transition hover:border-lime hover:text-lime"
+                >
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-lime text-stone">
+                    <Play size={11} fill="currentColor" />
+                  </span>
+                  Watch the film
+                </button>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* HUD */}
-        <div className="mono pointer-events-none absolute top-24 right-5 hidden text-right text-[10px] leading-5 text-whiteout/70 md:right-10 md:block" style={{ opacity: "calc(1 - var(--p, 0) * 5)" }}>
-          <div>
-            <span className="signal mr-2 inline-block h-1.5 w-1.5 rounded-full bg-lime" />
-            Chapter 01 · Intelligent world
-          </div>
-          <div>6.5244° N · 3.3792° E</div>
-        </div>
-
-        {/* phase 2 — the promise, revealed on Whiteout around the shrinking window */}
-        <div
-          className="pointer-events-none absolute inset-x-0 top-[3.5vh] text-center text-stone md:top-[5vh]"
-          style={{ opacity: "clamp(0, calc((var(--p, 0) - 0.45) * 5), 1)" }}
-        >
-          <p className="mono text-[10px] text-ash-dark md:text-[11px]">CHIWIQ — Intelligence Without Limits</p>
-        </div>
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-[2.5vh] px-5 text-center text-stone md:bottom-[4vh]"
-          style={{ opacity: "clamp(0, calc((var(--p, 0) - 0.5) * 5), 1)", transform: "translateY(calc((1 - clamp(0, (var(--p, 0) - 0.5) * 5, 1)) * 30px))" }}
-        >
-          <p className="display text-[6.5vw] md:text-[3.6vw]">
-            Intelligence that helps you protect what matters.
-          </p>
         </div>
       </div>
     </section>

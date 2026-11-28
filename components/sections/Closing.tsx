@@ -1,40 +1,46 @@
 "use client";
 import { useRef } from "react";
-import { filmSources, films } from "@/lib/assets";
-import { useScrollVars } from "@/lib/scroll";
+import { films } from "@/lib/assets";
+import { range, useProgress } from "@/lib/progress";
+import Film from "@/components/ui/Film";
 import { Logo } from "./Nav";
 
-/** Closing statement. Bookends the story with a still from the opening film. */
+/** Closing statement over a slow return to the opening film. */
 export default function Closing() {
   const ref = useRef<HTMLElement>(null);
-  useScrollVars(ref, 0.3);
-  const still = filmSources(films.intelligentWorld).poster;
+  const a = useRef<HTMLSpanElement>(null);
+  const b = useRef<HTMLSpanElement>(null);
+  const logo = useRef<HTMLDivElement>(null);
+  const bg = useRef<HTMLDivElement>(null);
+
+  useProgress(ref, (p) => {
+    if (a.current) a.current.style.opacity = String(1 - range(p, 0.3, 0.45) * 0.85);
+    const kb = range(p, 0.28, 0.5);
+    if (b.current) {
+      b.current.style.opacity = String(kb);
+      b.current.style.transform = `translateY(${(1 - kb) * 40}px)`;
+    }
+    if (logo.current) logo.current.style.opacity = String(range(p, 0.6, 0.78));
+    if (bg.current) bg.current.style.transform = `scale(${1.15 - p * 0.15})`;
+  });
+
   return (
-    <section ref={ref} data-tone="dark" id="about" aria-labelledby="closing-h" className="relative h-[220vh] bg-stone">
+    <section ref={ref} id="about" data-tone="dark" aria-labelledby="closing-h" className="relative h-[220vh] bg-stone">
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={still}
-          alt=""
-          aria-hidden
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover"
-          style={{ transform: "scale(calc(1.25 - var(--p, 0) * 0.25))", opacity: "calc(0.25 + var(--p, 0) * 0.25)", objectPosition: "60% 30%" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-stone via-stone/40 to-stone" />
+        <div ref={bg} className="absolute inset-0 opacity-35 will-change-transform">
+          <Film film={films.intelligentWorld} position="60% 30%" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-stone via-stone/30 to-stone" />
         <div className="relative px-5 text-center">
           <h2 id="closing-h" className="display text-[11vw] text-whiteout md:text-[7vw]">
-            <span className="block" style={{ opacity: "calc(1 - clamp(0, (var(--p, 0) - 0.4) * 4, 0.85))" }}>
+            <span ref={a} className="block">
               They say the sky is the limit.
             </span>
-            <span
-              className="block"
-              style={{ opacity: "clamp(0, calc((var(--p, 0) - 0.3) * 4), 1)", transform: "translateY(calc((1 - clamp(0, (var(--p, 0) - 0.3) * 4, 1)) * 40px))" }}
-            >
+            <span ref={b} className="block" style={{ opacity: 0 }}>
               We believe the sky is <span className="text-lime">our starting point.</span>
             </span>
           </h2>
-          <div className="mt-14 flex flex-col items-center gap-4" style={{ opacity: "clamp(0, calc((var(--p, 0) - 0.65) * 5), 1)" }}>
+          <div ref={logo} className="mt-14 flex flex-col items-center gap-4" style={{ opacity: 0 }}>
             <Logo className="text-3xl text-whiteout md:text-4xl" />
             <p className="mono text-[11px] text-whiteout/60">Intelligence Without Limits.</p>
           </div>

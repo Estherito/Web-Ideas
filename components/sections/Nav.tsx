@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { toneAt, type Tone } from "@/lib/scroll";
+import { toneAt, type Tone } from "@/lib/progress";
+import { useMedia } from "@/lib/media";
 import { Menu, X } from "lucide-react";
 
 const links = [
@@ -24,6 +25,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const [pct, setPct] = useState(0);
   const [tone, setTone] = useState<Tone>("dark");
+  const { sound, toggleSound } = useMedia();
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
     let raf = 0;
@@ -55,9 +57,28 @@ export default function Nav() {
             </li>
           ))}
         </ul>
-        <button className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="flex items-center gap-4">
+          <button
+            onClick={toggleSound}
+            aria-pressed={sound}
+            aria-label={sound ? "Turn sound off" : "Turn sound on"}
+            className="mono flex items-center gap-2.5 rounded-full border border-current/25 py-2 pr-3.5 pl-3 text-[10px] transition hover:border-lime"
+          >
+            <span className="flex h-3 items-end gap-[2px]" aria-hidden>
+              {[0, 1, 2, 3].map((i) => (
+                <span
+                  key={i}
+                  className={`w-[2px] rounded-full ${sound ? "eq bg-lime" : "bg-current opacity-60"}`}
+                  style={{ height: sound ? undefined : "3px", animationDelay: `${i * 0.15}s` }}
+                />
+              ))}
+            </span>
+            Sound {sound ? "on" : "off"}
+          </button>
+          <button className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </nav>
       <div className="absolute inset-x-0 top-0 h-[2px]">
         <div className="h-full bg-lime" style={{ width: `${pct * 100}%` }} />

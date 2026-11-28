@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { toneAt, type Tone } from "@/lib/scroll";
+import { toneAt, type Tone } from "@/lib/progress";
 
 const ITEMS = [
   { id: "top", label: "Intelligent world" },
