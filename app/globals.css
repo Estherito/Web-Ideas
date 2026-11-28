@@ -1,18 +1,29 @@
 @import "tailwindcss";
 
+/* CHIWIQ — Blackstone & Whiteout, with acid lime reserved for intelligence signals. */
 @theme {
-  --color-obsidian: #060708;
-  --color-obsidian-2: #0d0f12;
-  --color-obsidian-3: #15181c;
-  --color-titanium: #b9bec5;
-  --color-titanium-dim: #6c727a;
-  --color-titanium-line: #2a2e34;
-  --color-lime: #c8ff00;
-  --color-lime-dim: #7a9a00;
-  --color-paper: #f2f4f5;
-  --font-display: var(--font-space), ui-sans-serif, system-ui;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --color-stone: #0e0e0c;
+  --color-stone-2: #161613;
+  --color-stone-3: #1f1f1b;
+  --color-whiteout: #f3f3ee;
+  --color-whiteout-2: #e8e8e1;
+  --color-ash: #8a8a82;
+  --color-ash-dark: #55554f;
+  --color-line: #2a2a25;
+  --color-line-light: #d6d6ce;
+  --color-lime: #c8f03c;
+
+  /* aliases used by shared components */
+  --color-obsidian: #0e0e0c;
+  --color-obsidian-2: #161613;
+  --color-paper: #f3f3ee;
+  --color-titanium: #c9c9c1;
+  --color-titanium-dim: #8a8a82;
+  --color-titanium-line: #2a2a25;
+
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui;
+  --font-sans: var(--font-body-face), ui-sans-serif, system-ui;
+  --font-mono: var(--font-mono-face), ui-monospace, Menlo, monospace;
 }
 
 :root {
@@ -20,129 +31,157 @@
 }
 
 html {
-  background: var(--color-obsidian);
-  color: var(--color-paper);
+  background: var(--color-stone);
+  color: var(--color-whiteout);
   -webkit-font-smoothing: antialiased;
-  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-obsidian);
+  background: var(--color-stone);
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
 ::selection {
   background: var(--color-lime);
-  color: var(--color-obsidian);
+  color: var(--color-stone);
 }
 
-/* Film grain overlay — sells the "documentary" feel */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Fine film grain */
 .grain::after {
   content: "";
   position: fixed;
   inset: -50%;
   pointer-events: none;
-  z-index: 60;
-  opacity: 0.06;
+  z-index: 70;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: grain 1.2s steps(6) infinite;
 }
 @keyframes grain {
   0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
   100% { transform: translate(0, 0); }
 }
 
-/* Titanium — brushed metal text */
-.text-titanium-metal {
-  background: linear-gradient(180deg, #ffffff 0%, #c9ced4 38%, #7d838b 62%, #e4e7ea 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* ---------- Scroll-driven chapter mechanics (driven by --p / --e from JS) ---------- */
+
+.frame {
+  /* --e: 0 = inset window, 1 = full bleed */
+  clip-path: inset(
+    calc((1 - var(--e, 1)) * 16vh) calc((1 - var(--e, 1)) * 14vw)
+      round calc((1 - var(--e, 1)) * 28px)
+  );
+  will-change: clip-path;
+}
+.frame video,
+.frame img.poster {
+  transform: scale(calc(1.18 - var(--e, 1) * 0.18 + var(--z, 0) * 0.06));
+  will-change: transform;
 }
 
-.hairline {
-  border-color: var(--color-titanium-line);
+/* word-by-word reveal: each word has --i (start point, 0..1) */
+.word {
+  display: inline-block;
+  opacity: clamp(0.08, calc((var(--p, 1) - var(--i, 0)) * 12), 1);
+  transform: translateY(calc(clamp(0, (var(--i, 0) + 0.08 - var(--p, 1)) * 10, 1) * 0.25em));
+  transition: opacity 0.15s linear;
 }
 
-.mono {
-  font-family: var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.fade-in-late {
+  opacity: clamp(0, calc((var(--p, 1) - var(--at, 0.6)) * 8), 1);
+  transform: translateY(calc(clamp(0, (var(--at, 0.6) + 0.12 - var(--p, 1)) * 8, 1) * 24px));
 }
 
-.glass {
-  background: linear-gradient(180deg, rgba(185, 190, 197, 0.08), rgba(185, 190, 197, 0.02));
-  border: 1px solid rgba(185, 190, 197, 0.14);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-/* Corner-bracket HUD frame */
-.hud {
-  position: relative;
-}
-.hud::before,
-.hud::after {
-  content: "";
+/* Lime corner brackets — the "signal" device */
+.brackets {
   position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: var(--color-lime);
   pointer-events: none;
 }
-.hud::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1px solid;
-  border-left: 1px solid;
+.brackets::before,
+.brackets::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--color-lime);
 }
-.hud::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 1px solid;
-  border-right: 1px solid;
+.brackets::before {
+  top: 0;
+  left: 0;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
 }
-
-.scanline {
-  background: repeating-linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.025) 0px,
-    rgba(255, 255, 255, 0.025) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+.brackets::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
 }
 
-@keyframes blink {
-  50% { opacity: 0; }
+@keyframes sweep {
+  from { transform: translateY(-10%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  to { transform: translateY(110vh); opacity: 0; }
 }
-.blink {
-  animation: blink 1s steps(1) infinite;
+.sweep {
+  animation: sweep 3.2s cubic-bezier(.6, 0, .4, 1) 0.6s both;
+}
+
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+.rise {
+  animation: rise 1.3s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 240, 60, 0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(200, 240, 60, 0); }
+}
+.signal {
+  animation: pulse-dot 2s ease-in-out infinite;
 }
 
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
 .marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee 50s linear infinite;
 }
 
-@keyframes flow {
-  to { stroke-dashoffset: -40; }
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
 }
-.flow {
-  stroke-dasharray: 4 6;
-  animation: flow 1.2s linear infinite;
+
+@keyframes drop {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(250%); }
 }
 
 .reveal-init {
   opacity: 0;
-  transform: translateY(40px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -150,12 +189,10 @@ body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
-  .reveal-init {
-    opacity: 1;
-    transform: none;
-  }
+  .frame { clip-path: none; }
+  .frame video, .frame img.poster { transform: none; }
+  .word, .fade-in-late { opacity: 1; transform: none; }
 }
 
 :focus-visible {
@@ -163,15 +200,13 @@ body {
   outline-offset: 3px;
 }
 
-@keyframes rise {
-  from { transform: translateY(105%); }
-  to { transform: translateY(0); }
+.glass {
+  background: linear-gradient(180deg, rgba(243, 243, 238, 0.06), rgba(243, 243, 238, 0.02));
+  border: 1px solid rgba(243, 243, 238, 0.12);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
-@keyframes drop {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(250%); }
-}
-@keyframes sway {
-  0%, 100% { transform: rotate(-1.5deg); }
-  50% { transform: rotate(1.5deg); }
-}
+.hud { position: relative; }
+@keyframes blink { 50% { opacity: 0; } }
+.blink { animation: blink 1s steps(1) infinite; }

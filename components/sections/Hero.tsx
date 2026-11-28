@@ -1,125 +1,87 @@
 "use client";
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
-import { assets } from "@/lib/assets";
-import { useIsMobile } from "@/lib/hooks";
-import MediaSlot from "@/components/ui/MediaSlot";
-import Stage from "@/components/ui/Stage";
+import { useRef } from "react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { films } from "@/lib/assets";
+import { useScrollVars } from "@/lib/scroll";
+import Film from "@/components/ui/Film";
 
-const CityScan = dynamic(() => import("@/components/three/CityScan"), { ssr: false });
-
-const LINES = ["What if you knew", "before it happened?"];
-
+/**
+ * Chapter 01 — Intelligent world.
+ * Opens full-bleed. As the visitor scrolls, the city contracts into a window
+ * on Whiteout and the headline hands over to the promise.
+ */
 export default function Hero() {
-  const section = useRef<HTMLElement>(null);
-  const progress = useRef(0);
-  const [p, setP] = useState(0);
-  const [t, setT] = useState(0);
-  const mobile = useIsMobile();
-
-  useEffect(() => {
-    const on = () => {
-      const el = section.current;
-      if (!el) return;
-      const total = el.offsetHeight - innerHeight;
-      const v = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total));
-      progress.current = v;
-      setP(v);
-    };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    const id = setInterval(() => setT((x) => x + 1), 120);
-    return () => {
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
-      clearInterval(id);
-    };
-  }, []);
-
-  const phase2 = p > 0.45;
-  const coverage = Math.min(100, Math.round(8 + p * 92));
+  const ref = useRef<HTMLElement>(null);
+  useScrollVars(ref, 0.32, true, (_p, e) => (e < 0.85 ? "light" : "dark"));
 
   return (
-    <section ref={section} id="top" aria-label="What if you knew before it happened?" className="relative h-[260vh]">
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <MediaSlot
-          asset={assets.realityAwakening}
-          showSlate={false}
-          placeholder={
-            <Stage
-              camera={{ fov: 42, position: [0, 9, 27], near: 0.1, far: 200 }}
-              fallback={<div className="h-full w-full bg-[radial-gradient(ellipse_at_50%_70%,#1a1f12,#060708_60%)]" />}
-            >
-              <CityScan progress={progress} mobile={mobile} />
-            </Stage>
-          }
-        />
-        {/* vignette + bottom fade */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,#060708_100%)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-obsidian to-transparent" />
-        <div className="scanline pointer-events-none absolute inset-0 opacity-40" />
-
-        {/* HUD */}
-        <div className="mono pointer-events-none absolute top-24 left-5 hidden text-[10px] leading-5 text-titanium-dim md:left-10 md:block">
-          <div>
-            <span className="text-lime">●</span> LIVE LAYER — CONCEPT RENDER
-          </div>
-          <div>LAT 6.5244 N · LON 3.3792 E</div>
-          <div>OBJECTS RESOLVED {(1824 + Math.floor(p * 40000) + (t % 37)).toLocaleString()}</div>
-        </div>
-        <div className="mono pointer-events-none absolute top-24 right-5 hidden text-right text-[10px] leading-5 text-titanium-dim md:right-10 md:block">
-          <div>REALITY SCAN</div>
-          <div className="text-lime">{coverage.toString().padStart(3, "0")}%</div>
-          <div className="mt-1 h-px w-32 bg-titanium-line">
-            <div className="h-px bg-lime" style={{ width: `${coverage}%` }} />
-          </div>
+    <section ref={ref} data-tone="dark" id="top" aria-labelledby="hero-h" className="relative h-[240vh] bg-whiteout">
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        {/* the world */}
+        <div className="frame absolute inset-0">
+          <Film film={films.intelligentWorld} eager position="40% 50%" />
+          <div className="absolute inset-0 bg-gradient-to-t from-stone via-stone/20 to-stone/40" />
+          <div className="sweep pointer-events-none absolute inset-x-0 top-0 h-px bg-lime shadow-[0_0_24px_4px_rgba(200,240,60,0.5)]" />
         </div>
 
-        {/* headline */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
-          <div
-            className="transition-all duration-700"
-            style={{ opacity: phase2 ? 0 : 1, transform: `translateY(${phase2 ? -40 : 0}px)`, filter: phase2 ? "blur(10px)" : "none" }}
-          >
-            <p className="mono mb-6 text-[11px] text-lime">CHIWIQ — The future of intelligence</p>
-            <h1 className="font-display text-[13vw] leading-[0.9] font-semibold tracking-tight md:text-[8.5vw]">
-              {LINES.map((l, i) => (
-                <span key={l} className="block overflow-hidden">
-                  <span
-                    className={`block ${i === 1 ? "text-titanium-metal" : "text-paper"} animate-[rise_1.4s_cubic-bezier(.2,.8,.2,1)_both]`}
-                    style={{ animationDelay: `${0.3 + i * 0.15}s` }}
-                  >
-                    {l}
-                  </span>
+        {/* phase 1 — the question */}
+        <div
+          className="absolute inset-x-0 bottom-0 px-5 pb-10 md:px-10 md:pb-14"
+          style={{ opacity: "calc(1 - var(--p, 0) * 4)", transform: "translateY(calc(var(--p, 0) * -120px))" }}
+        >
+          <div className="mx-auto flex max-w-[1680px] flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+            <h1 id="hero-h" className="display text-[15vw] text-whiteout md:text-[9.5vw] lg:text-[8.2vw]">
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span className="rise block" style={{ animationDelay: "0.2s" }}>
+                  What if you knew
                 </span>
-              ))}
+              </span>
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span className="rise block" style={{ animationDelay: "0.35s" }}>
+                  before it <span className="text-lime">happened?</span>
+                </span>
+              </span>
             </h1>
-          </div>
-          <div
-            className="absolute px-5 transition-all duration-700"
-            style={{ opacity: phase2 ? 1 : 0, transform: `translateY(${phase2 ? 0 : 40}px)` }}
-            aria-hidden={!phase2}
-          >
-            <p className="font-display mx-auto max-w-4xl text-4xl leading-tight font-medium md:text-7xl">
-              Intelligence that helps you <span className="text-lime">protect what matters.</span>
-            </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <a href="#products" className="mono bg-lime px-6 py-3.5 text-[12px] font-semibold text-obsidian transition hover:bg-paper">
-                Explore our products
-              </a>
-              <a href="#story" className="mono border border-titanium/40 px-6 py-3.5 text-[12px] text-paper transition hover:border-lime hover:text-lime">
-                Watch the story ↓
-              </a>
+            <div className="flex max-w-sm flex-col gap-6 lg:pb-4">
+              <p className="text-lg leading-relaxed text-whiteout/80">
+                CHIWIQ builds intelligence that helps people understand their operations, prevent avoidable losses and act
+                earlier.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href="#products" className="mono group inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 text-[11px] font-medium text-stone">
+                  CROP &amp; CIRP <ArrowUpRight size={14} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+                <a href="#story" className="mono inline-flex items-center gap-2 rounded-full border border-whiteout/40 px-5 py-3 text-[11px] text-whiteout backdrop-blur transition hover:border-whiteout">
+                  Begin the story <ArrowDown size={14} />
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mono absolute bottom-8 left-1/2 -translate-x-1/2 text-[10px] text-titanium-dim" style={{ opacity: 1 - p * 3 }}>
-          Scroll to scan reality
-          <div className="mx-auto mt-3 h-10 w-px overflow-hidden bg-titanium-line">
-            <div className="h-4 w-px animate-[drop_1.6s_ease-in-out_infinite] bg-lime" />
+        {/* HUD */}
+        <div className="mono pointer-events-none absolute top-24 right-5 hidden text-right text-[10px] leading-5 text-whiteout/70 md:right-10 md:block" style={{ opacity: "calc(1 - var(--p, 0) * 5)" }}>
+          <div>
+            <span className="signal mr-2 inline-block h-1.5 w-1.5 rounded-full bg-lime" />
+            Chapter 01 · Intelligent world
           </div>
+          <div>6.5244° N · 3.3792° E</div>
+        </div>
+
+        {/* phase 2 — the promise, revealed on Whiteout around the shrinking window */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-[3.5vh] text-center text-stone md:top-[5vh]"
+          style={{ opacity: "clamp(0, calc((var(--p, 0) - 0.45) * 5), 1)" }}
+        >
+          <p className="mono text-[10px] text-ash-dark md:text-[11px]">CHIWIQ — Intelligence Without Limits</p>
+        </div>
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-[2.5vh] px-5 text-center text-stone md:bottom-[4vh]"
+          style={{ opacity: "clamp(0, calc((var(--p, 0) - 0.5) * 5), 1)", transform: "translateY(calc((1 - clamp(0, (var(--p, 0) - 0.5) * 5, 1)) * 30px))" }}
+        >
+          <p className="display text-[6.5vw] md:text-[3.6vw]">
+            Intelligence that helps you protect what matters.
+          </p>
         </div>
       </div>
     </section>

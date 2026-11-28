@@ -1,87 +1,72 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { toneAt, type Tone } from "@/lib/scroll";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { href: "#top", label: "Home" },
   { href: "#products", label: "Products" },
   { href: "#intelligence", label: "Intelligence" },
-  { href: "#research", label: "Research & Innovation" },
+  { href: "#story", label: "Research & Innovation" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
 
+/** Wordmark: CHIWIQ with the lime signal bar under the Q, as on the uniforms in the films. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-display inline-flex items-center gap-2 font-bold tracking-[0.18em] ${className}`}>
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
-        <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
-        <path d="M16.8 7.6A6.2 6.2 0 1 0 16.8 16.4" fill="none" stroke="#c8ff00" strokeWidth="2.2" strokeLinecap="square" />
-        <circle cx="12" cy="12" r="1.6" fill="#c8ff00" />
-      </svg>
-      CHIWIQ
+    <span className={`relative inline-flex font-display font-bold tracking-[0.14em] ${className}`}>
+      CHIWI<span className="relative">Q<span className="absolute -right-[0.05em] -bottom-[0.18em] h-[0.12em] w-[0.9em] bg-lime" /></span>
     </span>
   );
 }
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [pct, setPct] = useState(0);
+  const [tone, setTone] = useState<Tone>("dark");
+  const header = useRef<HTMLElement>(null);
   useEffect(() => {
+    let raf = 0;
     const on = () => {
-      setScrolled(window.scrollY > 40);
-      const h = document.documentElement.scrollHeight - innerHeight;
-      setPct(h > 0 ? window.scrollY / h : 0);
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const h = document.documentElement.scrollHeight - innerHeight;
+        setPct(h > 0 ? scrollY / h : 0);
+        requestAnimationFrame(() => setTone(toneAt(innerWidth / 2, 36, header.current)));
+      });
     };
     on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
   }, []);
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        scrolled ? "bg-obsidian/70 backdrop-blur-xl" : ""
-      }`}
-    >
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-5 md:px-10">
-        <a href="#top" aria-label="CHIWIQ home" className="text-paper">
-          <Logo className="text-sm" />
+    <header ref={header} className="fixed inset-x-0 top-0 z-50">
+      <nav aria-label="Primary" className={`mx-auto flex h-16 max-w-[1680px] items-center justify-between px-5 transition-colors duration-300 md:h-20 md:px-10 ${tone === "light" ? "text-stone" : "text-whiteout"}`}>
+        <a href="#top" aria-label="CHIWIQ home">
+          <Logo className="text-base" />
         </a>
         <ul className="hidden items-center gap-8 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="mono text-[11px] text-titanium transition hover:text-lime">
+              <a href={l.href} className="mono text-[11px] opacity-80 transition hover:opacity-100">
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-3">
-          <a
-            href="#products"
-            className="mono hidden border border-lime px-4 py-2 text-[11px] text-lime transition hover:bg-lime hover:text-obsidian sm:inline-block"
-          >
-            CROP &amp; CIRP →
-          </a>
-          <button
-            className="text-paper lg:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
+        <button className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </nav>
-      <div className="h-px w-full bg-titanium-line/60">
-        <div className="h-px bg-lime" style={{ width: `${pct * 100}%` }} />
+      <div className="absolute inset-x-0 top-0 h-[2px]">
+        <div className="h-full bg-lime" style={{ width: `${pct * 100}%` }} />
       </div>
       {open && (
-        <ul className="flex flex-col gap-1 border-b border-titanium-line bg-obsidian px-5 py-4 lg:hidden">
+        <ul className="flex flex-col gap-1 bg-stone px-5 pt-2 pb-6 lg:hidden">
           {links.map((l) => (
             <li key={l.href}>
-              <a onClick={() => setOpen(false)} href={l.href} className="font-display block py-2 text-2xl text-paper">
+              <a onClick={() => setOpen(false)} href={l.href} className="display block py-2 text-3xl text-whiteout">
                 {l.label}
               </a>
             </li>

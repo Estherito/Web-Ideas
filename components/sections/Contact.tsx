@@ -1,30 +1,47 @@
+import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { Logo } from "./Nav";
 
+const CONTACT_EMAIL = "hello@chiwiq.com"; // placeholder — confirm the real address
+
 export default function Contact() {
+  const cards = [
+    { k: "Available now", t: "Book a demo", d: "See CROP or CIRP working on a business like yours.", subject: "Product demo" },
+    { k: "Build with us", t: "Partner", d: "Pilot sites, research collaborations and integration partners.", subject: "Partnership" },
+    { k: "Everything else", t: "Say hello", d: "Press, careers and questions.", subject: "Hello" },
+  ];
   return (
-    <footer id="contact" className="relative border-t border-titanium-line bg-obsidian">
-      <div className="mx-auto max-w-[1600px] px-5 py-28 md:px-10">
-        <Reveal className="grid gap-px bg-titanium-line md:grid-cols-3">
-          {[
-            { k: "Available now", t: "CROP & CIRP", d: "See the retail and restaurant platforms working on your business.", cta: "Book a product demo", href: "mailto:hello@chiwiq.com?subject=Product%20demo" },
-            { k: "Build with us", t: "Partnerships", d: "Pilot sites, research collaborations and integration partners.", cta: "Start a conversation", href: "mailto:hello@chiwiq.com?subject=Partnership" },
-            { k: "Say hello", t: "Contact", d: "Press, careers and everything else.", cta: "hello@chiwiq.com", href: "mailto:hello@chiwiq.com" },
-          ].map((c) => (
-            <a key={c.t} data-r href={c.href} className="group flex min-h-[300px] flex-col justify-between bg-obsidian p-8 transition hover:bg-obsidian-2">
+    <footer data-tone="light" id="contact" className="relative bg-whiteout text-stone">
+      <div className="mx-auto max-w-[1680px] px-5 py-28 md:px-10 md:py-36">
+        <Reveal>
+          <h2 data-r className="display text-[12vw] md:text-[6vw]">
+            Let&apos;s build what&apos;s next.
+          </h2>
+        </Reveal>
+        <Reveal className="mt-14 grid gap-4 md:grid-cols-3" stagger={0.1}>
+          {cards.map((c) => (
+            <a
+              key={c.t}
+              data-r
+              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(c.subject)}`}
+              className="group flex min-h-[260px] flex-col justify-between rounded-[28px] bg-whiteout-2 p-8 transition-colors hover:bg-stone hover:text-whiteout"
+            >
               <div>
-                <div className="mono text-[10px] text-lime">{c.k}</div>
-                <h3 className="font-display mt-4 text-4xl">{c.t}</h3>
-                <p className="mt-3 text-titanium">{c.d}</p>
+                <div className="mono text-[10px] text-ash">{c.k}</div>
+                <h3 className="display mt-4 text-4xl">{c.t}</h3>
+                <p className="mt-3 text-ash-dark transition-colors group-hover:text-whiteout/70">{c.d}</p>
               </div>
-              <span className="mono mt-8 text-[11px] text-paper transition group-hover:text-lime">{c.cta} →</span>
+              <span className="mono mt-8 inline-flex items-center gap-2 text-[11px]">
+                {CONTACT_EMAIL} <ArrowUpRight size={14} className="transition group-hover:text-lime" />
+              </span>
             </a>
           ))}
         </Reveal>
-        <div className="mt-20 flex flex-col justify-between gap-6 border-t border-titanium-line pt-8 md:flex-row md:items-center">
-          <Logo className="text-sm text-paper" />
-          <p className="mono text-[10px] text-titanium-dim">
-            Research concepts shown are not commercial products. All figures are illustrative. © {new Date().getFullYear()} CHIWIQ
+        <div className="mt-24 flex flex-col justify-between gap-6 border-t border-line-light pt-8 md:flex-row md:items-center">
+          <Logo className="text-lg" />
+          <p className="mono max-w-2xl text-[10px] leading-relaxed text-ash">
+            Films on this site are AI-generated concept visualisations. Research concepts are labelled and are not commercial
+            products. © {new Date().getFullYear()} CHIWIQ
           </p>
         </div>
       </div>

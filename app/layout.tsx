@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Inter_Tight, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const display = Inter_Tight({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display-face", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body-face", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono-face", display: "swap" });
 
 const SITE = "https://chiwiq.com";
 
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
     siteName: "CHIWIQ",
     title: "CHIWIQ — What if you knew before it happened?",
     description: "Intelligence that helps you protect what matters.",
+    images: [{ url: "/assets/images/01-intelligent-world.jpg", width: 1280, height: 720 }],
   },
   twitter: {
     card: "summary_large_image",
@@ -40,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060708",
+  themeColor: "#0e0e0c",
   width: "device-width",
   initialScale: 1,
 };
@@ -76,11 +78,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${space.variable} ${inter.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="grain">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-lime focus:text-obsidian focus:px-4 focus:py-2"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-lime focus:text-stone focus:px-4 focus:py-2"
         >
           Skip to content
         </a>
