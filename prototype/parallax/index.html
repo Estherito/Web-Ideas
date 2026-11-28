@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CHIWIQ Parallax Prototype</title>
+  <meta name="description" content="CHIWIQ immersive parallax engine prototype with monochrome placeholder artwork.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="cx-bar">
+    <a class="cx-logo" href="#top" aria-label="CHIWIQ">CHIWIQ</a>
+    <span class="cx-proto">Prototype · placeholder art</span>
+  </header>
+
+  <main id="top">
+    <!-- The experience. Copy lives here (crawlable); artwork comes from assets/manifest.json. -->
+    <div class="cx-track" id="track">
+      <div class="cx-stage" id="stage">
+
+        <section class="cx-scene" data-scene="s01-horizon" aria-labelledby="s01-h">
+          <div class="cx-plate"></div>
+          <div class="cx-captions">
+            <div class="cx-cap at-bottom-left" data-in="0" data-out="0.42">
+              <p class="cx-kicker">01 · Layered parallax · 6 layers</p>
+              <h1 id="s01-h">What if you knew before it happened?</h1>
+            </div>
+            <div class="cx-cap at-bottom-left" data-in="0.48" data-out="1">
+              <h2>Every livelihood begins with <span class="soft">a view of what's possible.</span></h2>
+              <p>Placeholder copy. The camera dollies toward the horizon while each layer moves at its own depth.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cx-scene" data-scene="s02-threshold" aria-labelledby="s02-h">
+          <div class="cx-plate"></div>
+          <div class="cx-captions">
+            <div class="cx-cap at-bottom-left" data-in="0.1" data-out="0.26">
+              <p class="cx-kicker">02 · Image sequence · 96 frames</p>
+              <h2 id="s02-h">Scroll moves time.</h2>
+              <p>Placeholder copy. The film holds still while this text is read, then moves again.</p>
+            </div>
+            <div class="cx-cap at-bottom-left" data-in="0.6" data-out="0.76">
+              <h2>Not every risk <span class="soft">comes with a warning.</span></h2>
+            </div>
+          </div>
+        </section>
+
+        <section class="cx-scene" data-scene="s03-window" aria-labelledby="s03-h">
+          <div class="cx-plate"></div>
+          <div class="cx-captions">
+            <div class="cx-cap at-bottom-left" data-in="0.12" data-out="0.82">
+              <p class="cx-kicker">03 · Depth map · one image, one depth map</p>
+              <h2 id="s03-h">Understanding <span class="soft">changes how you see a room.</span></h2>
+              <p>Placeholder copy. A single still becomes a slow camera move, driven by its depth map.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cx-scene" data-scene="s04-open" aria-labelledby="s04-h">
+          <div class="cx-plate top"></div>
+          <div class="cx-captions">
+            <div class="cx-cap at-top-left on-light" data-in="0.2" data-out="1">
+              <p class="cx-kicker">04 · Layered parallax · wipe transition</p>
+              <h2 id="s04-h">They say the sky is the limit. <span class="soft">We believe it's our starting point.</span></h2>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <section class="cx-after" aria-labelledby="after-h">
+      <h2 id="after-h">Intelligence Without Limits.</h2>
+      <p>This is the CHIWIQ parallax engine prototype. All artwork is temporary monochrome placeholder art, drawn procedurally. Final photorealistic assets replace the files listed in <code>ASSET_SPEC.md</code> without changes to the engine.</p>
+      <ul>
+        <li>Scene 01 demonstrates layered parallax (6 depth layers, keyframed camera, subtle pointer drift on desktop).</li>
+        <li>Scene 02 demonstrates a scroll-controlled image sequence (96 frames, holds for reading, progressive loading).</li>
+        <li>Scene 03 demonstrates a depth-map camera move rendered in WebGL.</li>
+        <li>Transitions: 01→02 iris reveal, 02→03 crossfade, 03→04 wipe. The incoming scene is already moving while it is revealed.</li>
+      </ul>
+      <p>Add <code>?debug</code> to the address to see layer outlines and live engine state.</p>
+    </section>
+  </main>
+
+  <div class="cx-legend" id="legend" hidden aria-live="off"><span class="dot"></span><span id="legend-text"></span></div>
+
+  <script src="src/chiwiq-parallax.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

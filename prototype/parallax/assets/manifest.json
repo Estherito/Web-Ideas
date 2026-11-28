@@ -1,0 +1,76 @@
+{
+  "$comment": "CHIWIQ parallax prototype: central asset manifest. Replace files at the listed paths (same names, see ASSET_SPEC.md) or edit paths here. The engine never needs to change to accept new artwork. All paths are relative to /assets. Lengths are in viewport heights of scroll.",
+  "version": 1,
+  "breakpoint": 760,
+  "scenes": [
+    {
+      "id": "s01-horizon",
+      "type": "layers",
+      "label": "Layered parallax",
+      "length": 2.4,
+      "camera": [
+        [0, { "x": 0, "y": 0, "zoom": 1.0 }],
+        [0.55, { "x": 0.035, "y": -0.015, "zoom": 1.08 }],
+        [1, { "x": 0.06, "y": -0.03, "zoom": 1.22 }]
+      ],
+      "pointer": 0.012,
+      "overscan": 0.14,
+      "layers": [
+        { "id": "sky", "depth": 0.0, "src": { "desktop": "scenes/s01-horizon/desktop/sky.webp", "mobile": "scenes/s01-horizon/mobile/sky.webp" } },
+        { "id": "far", "depth": 0.15, "src": { "desktop": "scenes/s01-horizon/desktop/far.webp", "mobile": "scenes/s01-horizon/mobile/far.webp" } },
+        { "id": "mid", "depth": 0.35, "src": { "desktop": "scenes/s01-horizon/desktop/mid.webp", "mobile": "scenes/s01-horizon/mobile/mid.webp" } },
+        { "id": "near", "depth": 0.7, "src": { "desktop": "scenes/s01-horizon/desktop/near.webp", "mobile": "scenes/s01-horizon/mobile/near.webp" } },
+        { "id": "subject", "depth": 0.85, "src": { "desktop": "scenes/s01-horizon/desktop/subject.webp", "mobile": "scenes/s01-horizon/mobile/subject.webp" } },
+        { "id": "atmosphere", "depth": 1.0, "src": { "desktop": "scenes/s01-horizon/desktop/atmosphere.webp", "mobile": "scenes/s01-horizon/mobile/atmosphere.webp" } }
+      ]
+    },
+    {
+      "id": "s02-threshold",
+      "type": "sequence",
+      "label": "Scroll-controlled image sequence",
+      "length": 3.2,
+      "enter": { "type": "iris", "length": 0.9, "origin": [0.5, 0.45] },
+      "frames": {
+        "manifest": "scenes/s02-threshold/frames/manifest.json",
+        "path": "scenes/s02-threshold/frames/{tier}/{index}.webp",
+        "tiers": { "desktop": "1600", "mobile": "900" }
+      },
+      "poster": { "desktop": "scenes/s02-threshold/poster-desktop.webp", "mobile": "scenes/s02-threshold/poster-mobile.webp" },
+      "keys": [[0, 0], [0.12, 6], [0.24, 6], [0.62, 60], [0.74, 60], [1, 95]]
+    },
+    {
+      "id": "s03-window",
+      "type": "depth",
+      "label": "Depth-map camera move",
+      "length": 2.4,
+      "enter": { "type": "crossfade", "length": 0.8 },
+      "color": { "desktop": "scenes/s03-window/desktop/color.webp", "mobile": "scenes/s03-window/mobile/color.webp" },
+      "depthMap": { "desktop": "scenes/s03-window/desktop/depth.webp", "mobile": "scenes/s03-window/mobile/depth.webp" },
+      "camera": [
+        [0, { "x": -1, "y": 0.1, "zoom": 1.04 }],
+        [1, { "x": 1, "y": -0.1, "zoom": 1.14 }]
+      ],
+      "strength": 0.03,
+      "focus": 0.45,
+      "pointer": 0.6
+    },
+    {
+      "id": "s04-open",
+      "type": "layers",
+      "label": "Layered parallax + wipe transition",
+      "length": 2.2,
+      "enter": { "type": "wipe", "length": 0.9, "direction": "up" },
+      "camera": [
+        [0, { "x": 0, "y": 0.02, "zoom": 1.12 }],
+        [1, { "x": 0, "y": -0.02, "zoom": 1.0 }]
+      ],
+      "pointer": 0.01,
+      "overscan": 0.12,
+      "layers": [
+        { "id": "sky", "depth": 0.0, "src": { "desktop": "scenes/s04-open/desktop/sky.webp", "mobile": "scenes/s04-open/mobile/sky.webp" } },
+        { "id": "land", "depth": 0.45, "src": { "desktop": "scenes/s04-open/desktop/land.webp", "mobile": "scenes/s04-open/mobile/land.webp" } },
+        { "id": "subject", "depth": 0.8, "src": { "desktop": "scenes/s04-open/desktop/subject.webp", "mobile": "scenes/s04-open/mobile/subject.webp" } }
+      ]
+    }
+  ]
+}

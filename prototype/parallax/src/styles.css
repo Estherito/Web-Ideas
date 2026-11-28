@@ -1,0 +1,105 @@
+/* CHIWIQ parallax prototype: strictly black, white and grayscale. */
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --g1: #0d0d0d;
+  --g2: #1a1a1a;
+  --g6: #8c8c8c;
+  --g8: #d0d0d0;
+  --display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --t-hero: clamp(2.6rem, 1.4rem + 5vw, 6rem);
+  --t-chapter: clamp(2rem, 1.2rem + 3.4vw, 4.4rem);
+  --t-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --t-label: 0.78rem;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--black); color: var(--white); }
+body { font-family: var(--body); font-size: var(--t-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- top bar ---------- */
+.cx-bar {
+  position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between;
+  padding: max(14px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) 14px max(20px, env(safe-area-inset-left, 0px));
+  mix-blend-mode: difference; color: var(--white); pointer-events: none;
+}
+.cx-bar > * { pointer-events: auto; }
+.cx-logo { font-family: var(--display); font-weight: 600; letter-spacing: 0.14em; font-size: 15px; text-decoration: none; color: inherit; }
+.cx-proto { font-family: var(--mono); font-size: var(--t-label); opacity: 0.75; }
+
+/* ---------- the scrolling track + sticky stage ---------- */
+.cx-track { position: relative; }
+.cx-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--black); }
+.cx-scene { position: absolute; inset: 0; visibility: hidden; contain: strict; }
+.cx-scene.is-visible { visibility: visible; }
+.cx-media { position: absolute; inset: 0; overflow: hidden; }
+
+.cx-layer { position: absolute; will-change: transform; transform-origin: 50% 55%; opacity: 0; transition: opacity 0.6s ease; }
+.cx-layer.is-loaded { opacity: 1; }
+.cx-layer img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
+
+.cx-sequence canvas, .cx-depth canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cx-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cx-sequence.is-drawn .cx-poster, .cx-depth.is-drawn .cx-poster { visibility: hidden; }
+.cx-depth.is-static canvas { display: none; }
+
+/* captions: copy is HTML, positioned per scene */
+.cx-captions { position: absolute; inset: 0; pointer-events: none; padding: 0 max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px)); }
+.cx-cap { position: absolute; max-width: min(34rem, calc(100% - 48px)); visibility: hidden; will-change: opacity, transform; }
+.cx-cap.at-bottom-left { left: max(24px, 5vw); bottom: max(9vh, 64px); }
+.cx-cap.at-top-left { left: max(24px, 5vw); top: max(14vh, 96px); }
+.cx-cap.at-right { right: max(24px, 5vw); bottom: max(12vh, 72px); text-align: right; }
+.cx-cap.at-center { left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; translate: 0 0; }
+.cx-kicker { font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.02em; opacity: 0.8; margin: 0 0 14px; }
+.cx-cap h1, .cx-cap h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin: 0; text-wrap: balance; }
+.cx-cap h1 { font-size: var(--t-hero); }
+.cx-cap h2 { font-size: var(--t-chapter); }
+.cx-cap p { margin: 16px 0 0; max-width: 32rem; color: var(--g8); }
+.cx-cap.on-light { color: var(--black); }
+.cx-cap.on-light p { color: var(--g2); }
+.cx-cap .soft { color: var(--g6); }
+.cx-cap.on-light .soft { color: #5a5a5a; }
+
+/* readability plate behind text where artwork is busy (pure black, translucent) */
+.cx-plate { position: absolute; pointer-events: none; inset: auto 0 0 0; height: 55%; background: linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0)); }
+.cx-plate.top { inset: 0 0 auto 0; background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0)); }
+
+/* ---------- technique label (prototype only) ---------- */
+.cx-legend {
+  position: fixed; z-index: 60; left: 50%; transform: translateX(-50%);
+  bottom: max(14px, env(safe-area-inset-bottom, 0px)); display: flex; gap: 10px; align-items: center;
+  font-family: var(--mono); font-size: 12px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(0,0,0,0.78); border: 1px solid rgba(255,255,255,0.22); color: var(--white); white-space: nowrap; max-width: calc(100% - 28px); overflow: hidden; text-overflow: ellipsis;
+}
+.cx-legend b { font-weight: 500; }
+.cx-legend .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--white); flex: none; }
+.cx-legend[hidden] { display: none; }
+
+/* ---------- debug overlay (?debug) ---------- */
+.cx-debug { position: fixed; z-index: 70; top: 64px; right: 12px; font-family: var(--mono); font-size: 11px; line-height: 1.5; background: rgba(0,0,0,0.85); color: var(--white); border: 1px solid rgba(255,255,255,0.25); padding: 10px 12px; border-radius: 8px; max-width: 360px; white-space: pre; }
+html.cx-debug-on .cx-layer { outline: 1px dashed rgba(255,255,255,0.5); outline-offset: -1px; }
+html.cx-debug-on .cx-layer::after { content: attr(data-layer); position: absolute; left: 50%; top: 50%; font-family: var(--mono); font-size: 11px; background: #000; color: #fff; padding: 2px 6px; }
+
+/* ---------- after the experience: ordinary page content ---------- */
+.cx-after { background: var(--white); color: var(--black); padding: 96px max(24px, 6vw) 120px; }
+.cx-after h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); margin: 0 0 18px; max-width: 18ch; }
+.cx-after p { max-width: 62ch; color: var(--g2); }
+.cx-after ul { padding-left: 18px; color: var(--g2); }
+.cx-after code { font-family: var(--mono); font-size: 0.9em; background: #eeeeee; padding: 1px 5px; border-radius: 4px; }
+.cx-after a { color: inherit; }
+
+/* ---------- no-JS fallback: stacked, readable story ---------- */
+html:not(.cx-ready) .cx-track { height: auto !important; }
+html:not(.cx-ready) .cx-stage { position: static; height: auto; overflow: visible; }
+html:not(.cx-ready) .cx-scene { position: relative; visibility: visible; contain: none; min-height: 70vh; border-bottom: 1px solid var(--g2); }
+html:not(.cx-ready) .cx-cap { position: static; visibility: visible; opacity: 1 !important; transform: none !important; padding: 96px 24px 24px; }
+html:not(.cx-ready) .cx-plate { display: none; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cx-layer { transition: none; }
+}
