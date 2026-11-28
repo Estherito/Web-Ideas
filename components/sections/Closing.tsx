@@ -36,12 +36,12 @@ export default function Closing() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-stone via-stone/30 to-stone" />
         <div className="relative px-5 text-center">
-          <h2 id="closing-h" className="t-statement mx-auto grid max-w-[16ch] text-whiteout">
+          <h2 id="closing-h" className="t-statement blend mx-auto grid max-w-[16ch]">
             <span ref={a} className="col-start-1 row-start-1 block">
               They say the sky is the limit.
             </span>
             <span ref={b} className="col-start-1 row-start-1 block" style={{ opacity: 0 }}>
-              We believe the sky is <span className="text-lime">our starting point.</span>
+              We believe the sky is <span className="text-accent">our starting point.</span>
             </span>
           </h2>
           <div ref={logo} className="mt-14 flex flex-col items-center gap-4" style={{ opacity: 0 }}>

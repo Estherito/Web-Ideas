@@ -9,7 +9,7 @@ import { useMedia } from "@/lib/media";
  * - Plays while visible, pauses otherwise, so only one or two decoders run at once.
  * - Unmuted only when the visitor has turned sound on AND this film is the one on screen.
  * - Reduced motion or blocked autoplay: the poster still stays as the fallback image.
- * - `progressRef` receives a 0..1 playback position (drawn as the lime timeline).
+ * - `progressRef` receives a 0..1 playback position (drawn as the accent timeline).
  */
 export default function Film({
   film,

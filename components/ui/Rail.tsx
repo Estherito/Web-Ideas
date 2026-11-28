@@ -43,7 +43,7 @@ export default function Rail() {
     return () => io.disconnect();
   }, []);
   return (
-    <nav aria-label="Chapters" ref={nav} className={`fixed top-1/2 right-3 z-40 hidden -translate-y-1/2 xl:block ${tone === "light" ? "text-stone" : "text-whiteout"}`}>
+    <nav aria-label="Chapters" ref={nav} data-tone={tone} className={`fixed top-1/2 right-3 z-40 hidden -translate-y-1/2 xl:block ${tone === "light" ? "text-stone" : "text-whiteout"}`}>
       <ol className="flex flex-col items-end gap-3">
         {ITEMS.map((i, k) => (
           <li key={i.id}>
@@ -51,7 +51,7 @@ export default function Rail() {
               <span className={`t-label transition-opacity opacity-0 group-hover:opacity-90`}>
                 {String(k + 1).padStart(2, "0")} {i.label}
               </span>
-              <span className={`block h-px transition-all duration-500 ${active === i.id ? "w-7 bg-lime" : "w-3 bg-current opacity-40"}`} />
+              <span className={`block h-px transition-all duration-500 ${active === i.id ? "w-7 bg-accent" : "w-3 bg-current opacity-40"}`} />
             </a>
           </li>
         ))}

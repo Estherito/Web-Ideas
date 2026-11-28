@@ -12,11 +12,11 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-/** Wordmark: CHIWIQ with the lime signal bar under the Q, as on the uniforms in the films. */
+/** Wordmark: CHIWIQ with the signal bar under the Q, as on the uniforms in the films. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`relative inline-flex font-display font-semibold tracking-[0.12em] ${className}`}>
-      CHIWI<span className="relative">Q<span className="absolute -right-[0.05em] -bottom-[0.18em] h-[0.12em] w-[0.9em] bg-lime" /></span>
+      CHIWI<span className="relative">Q<span className="absolute -right-[0.05em] -bottom-[0.18em] h-[0.12em] w-[0.9em] bg-accent" /></span>
     </span>
   );
 }
@@ -43,7 +43,7 @@ export default function Nav() {
     return () => removeEventListener("scroll", on);
   }, []);
   return (
-    <header ref={header} className="fixed inset-x-0 top-0 z-50">
+    <header ref={header} data-tone={tone} className="fixed inset-x-0 top-0 z-50">
       <nav aria-label="Primary" className={`mx-auto flex h-16 max-w-[1680px] items-center justify-between px-5 transition-colors duration-300 md:h-20 md:px-10 ${tone === "light" ? "text-stone" : "text-whiteout"}`}>
         <a href="#top" aria-label="CHIWIQ home">
           <Logo className="text-[17px]" />
@@ -62,13 +62,13 @@ export default function Nav() {
             onClick={toggleSound}
             aria-pressed={sound}
             aria-label={sound ? "Turn sound off" : "Turn sound on"}
-            className="t-label flex items-center gap-2.5 rounded-full border border-current/25 py-2 pr-4 pl-3 transition hover:border-lime"
+            className="t-label flex items-center gap-2.5 rounded-full border border-current/25 py-2 pr-4 pl-3 transition hover:border-accent"
           >
             <span className="flex h-3 items-end gap-[2px]" aria-hidden>
               {[0, 1, 2, 3].map((i) => (
                 <span
                   key={i}
-                  className={`w-[2px] rounded-full ${sound ? "eq bg-lime" : "bg-current opacity-60"}`}
+                  className={`w-[2px] rounded-full ${sound ? "eq bg-accent" : "bg-current opacity-60"}`}
                   style={{ height: sound ? undefined : "3px", animationDelay: `${i * 0.15}s` }}
                 />
               ))}
@@ -81,7 +81,7 @@ export default function Nav() {
         </div>
       </nav>
       <div className="absolute inset-x-0 top-0 h-[2px]">
-        <div className="h-full bg-lime" style={{ width: `${pct * 100}%` }} />
+        <div className="h-full bg-accent" style={{ width: `${pct * 100}%` }} />
       </div>
       {open && (
         <ul className="flex flex-col gap-1 bg-stone px-5 pt-2 pb-6 lg:hidden">

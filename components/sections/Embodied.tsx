@@ -17,8 +17,8 @@ export default function Embodied() {
           <div data-r>
             <Kicker n="06" title="Embodied intelligence" />
           </div>
-          <h2 id="embodied-h" data-r className="t-chapter mt-8 max-w-[14ch]">
-            From digital intelligence to <span className="text-lime">physical capability.</span>
+          <h2 id="embodied-h" data-r className="t-chapter blend mt-8 max-w-[14ch]">
+            From digital intelligence to <span className="text-accent">physical capability.</span>
           </h2>
           <p data-r className="t-body mt-8 max-w-md text-whiteout/75">
             Our long-term ambition is to bring intelligence into the physical world: service robots that work beside
@@ -48,8 +48,8 @@ export default function Embodied() {
                 <path key={i} d={d} pathLength={1} strokeDasharray="1" strokeDashoffset="1" style={{ animation: seen ? `draw 1.6s ${0.2 + i * 0.25}s cubic-bezier(.6,0,.2,1) forwards` : "none" }} />
               ))}
             </g>
-            <circle cx="164" cy="70" r="5" fill="#c8f03c" className="signal" style={{ opacity: seen ? 1 : 0, transition: "opacity .4s 2.8s" }} />
-            <circle cx="164" cy="70" r="26" fill="none" stroke="#c8f03c" strokeDasharray="3 5" opacity="0.6" />
+            <circle cx="164" cy="70" r="5" fill="#f3f3ee" className="signal" style={{ opacity: seen ? 1 : 0, transition: "opacity .4s 2.8s" }} />
+            <circle cx="164" cy="70" r="26" fill="none" stroke="#f3f3ee" strokeDasharray="3 5" opacity="0.6" />
           </svg>
           <div className="t-label absolute top-5 left-5 text-whiteout/60">Chapter 06 · film in production</div>
           <div className="brackets inset-4" />

@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
-/* CHIWIQ palette: Blackstone #0E0E0C and Whiteout #F3F3EE. Acid lime #C8F03C only for intelligence signals and key highlights. */
+/* CHIWIQ palette: Blackstone #0E0E0C and Whiteout #F3F3EE — nothing else.
+ * Highlights use a contextual accent: Whiteout on Blackstone, Blackstone on Whiteout. */
+@theme inline {
+  /* resolved per element, so the accent follows each section's tone */
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+}
+
 @theme {
   --color-stone: #0e0e0c;
   --color-stone-2: #161613;
@@ -11,7 +18,6 @@
   --color-ash-dark: #55554f;
   --color-line: #2a2a25;
   --color-line-light: #d6d6ce;
-  --color-lime: #c8f03c;
 
   /* aliases used by shared components */
   --color-obsidian: #0e0e0c;
@@ -28,7 +34,21 @@
 
 :root {
   color-scheme: dark;
+  --accent: #f3f3ee;
+  --accent-ink: #0e0e0c;
 }
+[data-tone="dark"] {
+  --accent: #f3f3ee;
+  --accent-ink: #0e0e0c;
+}
+[data-tone="light"] {
+  --accent: #0e0e0c;
+  --accent-ink: #f3f3ee;
+}
+
+/* Headlines blend the two: a softened base, with accent words at full strength. */
+.blend { color: color-mix(in srgb, var(--accent) 46%, transparent); }
+.blend .hl, .blend .text-accent { color: var(--accent); }
 
 html {
   background: var(--color-stone);
@@ -43,7 +63,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-lime);
+  background: var(--color-whiteout);
   color: var(--color-stone);
 }
 
@@ -178,7 +198,7 @@ h1, h2, h3 {
   position: absolute;
   width: 18px;
   height: 18px;
-  border-color: var(--color-lime);
+  border-color: var(--accent);
 }
 .brackets::before {
   top: 0;
@@ -212,8 +232,8 @@ h1, h2, h3 {
 }
 
 @keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 240, 60, 0.6); }
-  50% { box-shadow: 0 0 0 6px rgba(200, 240, 60, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(243, 243, 238, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(243, 243, 238, 0); }
 }
 .signal {
   animation: pulse-dot 2s ease-in-out infinite;
@@ -251,7 +271,7 @@ h1, h2, h3 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-lime);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 

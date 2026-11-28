@@ -32,7 +32,7 @@ export default function Contact() {
                 <p className="t-body mt-3 text-ash-dark transition-colors group-hover:text-whiteout/70">{c.d}</p>
               </div>
               <span className="t-button mt-8 inline-flex items-center gap-2">
-                {CONTACT_EMAIL} <ArrowUpRight size={14} className="transition group-hover:text-lime" />
+                {CONTACT_EMAIL} <ArrowUpRight size={14} className="transition group-hover:text-accent" />
               </span>
             </a>
           ))}

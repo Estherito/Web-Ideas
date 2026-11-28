@@ -29,14 +29,14 @@ export default function Theater() {
       <video className="h-full w-full object-contain" src={src.mp4} poster={src.poster} autoPlay controls playsInline loop />
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent p-5 md:p-8">
         <div className="t-label text-whiteout/80">
-          <span className="text-lime">{theater.id}</span> — {theater.chapter}
+          <span className="text-accent">{theater.id}</span> — {theater.chapter}
         </div>
       </div>
       <button
         ref={close}
         onClick={closeTheater}
         aria-label="Close film"
-        className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-whiteout text-stone transition hover:bg-lime md:top-6 md:right-6"
+        className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-whiteout text-accent-ink transition hover:bg-accent md:top-6 md:right-6"
       >
         <X size={18} />
       </button>

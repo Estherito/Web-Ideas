@@ -63,11 +63,11 @@ export default function Cinema({
         <div ref={card} className="absolute inset-0 z-20 flex items-center bg-stone will-change-transform">
           <div className="mx-auto w-full max-w-[1680px] px-5 md:px-10">
             <div className="t-label flex items-center gap-3 text-whiteout">
-              <span className="text-lime">{n}</span>
+              <span className="text-accent">{n}</span>
               <span className="h-px w-10 bg-whiteout/30" />
               <span className="text-whiteout/60">{title}</span>
             </div>
-            <h2 id={`${id}-h`} className="t-chapter mt-8 max-w-[15ch] text-whiteout md:max-w-[17ch]">
+            <h2 id={`${id}-h`} className="t-chapter blend mt-8 max-w-[15ch] md:max-w-[17ch]">
               {headline}
             </h2>
           </div>
@@ -77,7 +77,7 @@ export default function Cinema({
         <div className="cinema-bar cinema-top absolute inset-x-0 top-0 z-10 flex items-end bg-stone">
           <div className="mx-auto flex w-full max-w-[1680px] items-center justify-between gap-4 px-5 pb-4 md:px-10 md:pb-5">
             <div className="t-label flex items-center gap-3">
-              <span className="text-lime">{n}</span>
+              <span className="text-accent">{n}</span>
               <span className="h-px w-10 bg-whiteout/30" />
               <span className="text-whiteout/60">{title}</span>
             </div>
@@ -90,7 +90,7 @@ export default function Cinema({
 
         <div className="cinema-bar cinema-bottom absolute inset-x-0 bottom-0 z-10 bg-stone">
           <div className="relative h-px w-full bg-whiteout/10">
-            <div ref={progress} className="absolute inset-0 origin-left scale-x-0 bg-lime" />
+            <div ref={progress} className="absolute inset-0 origin-left scale-x-0 bg-accent" />
           </div>
           <div className="cinema-line mx-auto flex w-full max-w-[1680px] flex-col gap-5 px-5 pt-6 md:flex-row md:items-start md:justify-between md:gap-16 md:px-10 md:pt-8">
             <p className="t-body max-w-[46ch] text-whiteout/75">{body}</p>

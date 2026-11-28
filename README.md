@@ -3,7 +3,7 @@
 A scroll-driven story told through five films, built with Next.js 15, React 19, Tailwind 4 and
 React Three Fiber (for the AI assistant's particle core).
 
-**Palette:** Blackstone `#0E0E0C` · Whiteout `#F3F3EE` · Acid lime `#C8F03C` (signals and highlights only)
+**Palette:** Blackstone `#0E0E0C` and Whiteout `#F3F3EE` only. Highlights use a contextual accent: whiteout on blackstone, blackstone on whiteout. (The films keep their original colours.)
 **Type:**
 - Space Grotesk 600 for headlines and cinematic statements (letter-spacing -0.04em)
 - Inter for paragraphs, navigation, buttons and product copy (line-height 1.6)

@@ -23,8 +23,8 @@ export default function Manifesto() {
     <section id="story" data-tone="light" aria-labelledby="why-h" className="relative bg-whiteout text-stone">
       <div className="mx-auto max-w-[1680px] px-5 pt-32 pb-28 md:px-10 md:pt-48">
         <Reveal className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-          <h2 id="why-h" data-r className="t-chapter max-w-[14ch]">
-            Our technology is not the <span className="text-ash">destination.</span>
+          <h2 id="why-h" data-r className="t-chapter blend max-w-[14ch]">
+            Our technology is not the <span className="hl">destination.</span>
           </h2>
           <p data-r className="t-body max-w-md text-ash-dark">
             CHIWIQ is an intelligent systems company. We connect digital intelligence with the physical world so people can
@@ -71,7 +71,7 @@ export default function Manifesto() {
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-stone/80 via-transparent to-transparent" />
                   <span className="t-label absolute bottom-4 left-4 text-whiteout">{r.n}</span>
-                  <span className="absolute top-3 right-3 h-2 w-2 rounded-full bg-lime opacity-0 transition group-hover:opacity-100" />
+                  <span className="absolute top-3 right-3 h-2 w-2 rounded-full bg-accent opacity-0 transition group-hover:opacity-100" />
                 </div>
                 <div className="mt-3 flex flex-col gap-2">
                   <span className="text-[17px] font-medium tracking-tight">{r.t}</span>

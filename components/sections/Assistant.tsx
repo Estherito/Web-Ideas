@@ -105,10 +105,10 @@ export default function Assistant() {
         <Reveal className="flex flex-wrap items-end justify-between gap-8">
           <div>
             <Kicker n="02" title="Your own intelligence" className="text-whiteout" />
-            <h2 id="ai-h" data-r className="t-chapter mt-8">
+            <h2 id="ai-h" data-r className="t-chapter blend mt-8">
               Your vision.
               <br />
-              <span className="text-lime">Your intelligence.</span>
+              <span className="text-accent">Your intelligence.</span>
             </h2>
           </div>
           <div data-r className="max-w-md">
@@ -123,12 +123,12 @@ export default function Assistant() {
         <div className="mt-16 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
           {/* core */}
           <div className="hud relative aspect-square max-h-[78vh] w-full overflow-hidden border border-titanium-line bg-[radial-gradient(circle_at_center,#1a1d10_0%,#0e0e0c_65%)] rounded-[28px] lg:aspect-auto">
-            <Stage camera={{ fov: 40, position: [0, -0.25, 4.3] }} fallback={<div className="m-auto mt-[40%] h-40 w-40 rounded-full border border-lime/40" />}>
+            <Stage camera={{ fov: 40, position: [0, -0.25, 4.3] }} fallback={<div className="m-auto mt-[40%] h-40 w-40 rounded-full border border-accent/40" />}>
               <IntelligenceCore state={core} voice={voice} mobile={mobile} />
             </Stage>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 text-center">
               <div className="t-product">CHIWIQ Intelligence</div>
-              <div className="t-label mt-2 text-lime" aria-live="polite">
+              <div className="t-label mt-2 text-accent" aria-live="polite">
                 {label}
                 {state !== "idle" && <span className="blink">_</span>}
               </div>
@@ -136,14 +136,14 @@ export default function Assistant() {
             {!activated && (
               <button
                 onClick={() => ask(SCRIPT[industry][0].q, SCRIPT[industry][0].a)}
-                className="t-button absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-lime bg-obsidian/40 px-7 py-4 text-lime transition hover:bg-lime hover:text-obsidian"
+                className="t-button absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent bg-obsidian/40 px-7 py-4 text-accent transition hover:bg-accent hover:text-accent-ink"
               >
                 Activate
               </button>
             )}
             <div className="t-label pointer-events-none absolute top-5 left-5 space-y-1 text-titanium-dim">
               {(["idle", "listening", "thinking", "responding"] as const).map((s) => (
-                <div key={s} className={state === s ? "text-lime" : ""}>
+                <div key={s} className={state === s ? "text-accent" : ""}>
                   {state === s ? "▸" : " "} {s}
                 </div>
               ))}
@@ -163,7 +163,7 @@ export default function Assistant() {
                       setLog([]);
                     }}
                     aria-pressed={industry === i}
-                    className={`t-nav rounded-full border px-4 py-2 transition ${industry === i ? "border-lime bg-lime text-obsidian" : "border-titanium-line text-titanium hover:border-titanium"}`}
+                    className={`t-nav rounded-full border px-4 py-2 transition ${industry === i ? "border-accent bg-accent text-accent-ink" : "border-titanium-line text-titanium hover:border-titanium"}`}
                   >
                     {i}
                   </button>
@@ -180,9 +180,9 @@ export default function Assistant() {
                       key={c}
                       onClick={() => setCaps((x) => (on ? x.filter((y) => y !== c) : [...x, c]))}
                       aria-pressed={on}
-                      className={`t-nav flex items-center gap-2 rounded-full border px-4 py-2 transition ${on ? "border-lime/60 text-lime" : "border-titanium-line text-titanium-dim"}`}
+                      className={`t-nav flex items-center gap-2 rounded-full border px-4 py-2 transition ${on ? "border-accent/60 text-accent" : "border-titanium-line text-titanium-dim"}`}
                     >
-                      <span className={`h-2 w-2 border ${on ? "border-lime bg-lime" : "border-titanium-dim"}`} />
+                      <span className={`h-2 w-2 border ${on ? "border-accent bg-accent" : "border-titanium-dim"}`} />
                       {c}
                     </button>
                   );
@@ -205,7 +205,7 @@ export default function Assistant() {
                   <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>
                     <p
                       className={`t-body max-w-[90%] px-4 py-3 ${
-                        m.role === "user" ? "bg-titanium/10 text-paper" : "border-l-2 border-lime text-titanium"
+                        m.role === "user" ? "bg-titanium/10 text-paper" : "border-l-2 border-accent text-titanium"
                       }`}
                     >
                       {m.text}
@@ -219,7 +219,7 @@ export default function Assistant() {
                     key={s.q}
                     onClick={() => ask(s.q, s.a)}
                     disabled={state !== "idle"}
-                    className="t-nav flex items-center gap-2 rounded-full border border-titanium-line px-4 py-2 text-left text-titanium transition hover:border-lime hover:text-lime disabled:opacity-40"
+                    className="t-nav flex items-center gap-2 rounded-full border border-titanium-line px-4 py-2 text-left text-titanium transition hover:border-accent hover:text-accent disabled:opacity-40"
                   >
                     <Send size={11} /> {s.q}
                   </button>

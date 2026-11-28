@@ -27,7 +27,7 @@ function Shot({ ready, src, name }: { ready: boolean; src: string; name: string 
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={src} alt={`${name} product screenshot`} className="h-full w-full object-cover" loading="lazy" />;
   return (
-    <div className="flex h-full w-full flex-col justify-between bg-stone p-5 text-whiteout">
+    <div data-tone="dark" className="flex h-full w-full flex-col justify-between bg-stone p-5 text-whiteout">
       <div className="flex gap-1.5">
         <span className="h-2 w-2 rounded-full bg-whiteout/20" />
         <span className="h-2 w-2 rounded-full bg-whiteout/20" />
@@ -36,13 +36,13 @@ function Shot({ ready, src, name }: { ready: boolean; src: string; name: string 
       <div className="grid flex-1 grid-cols-[1fr_2.4fr] gap-4 py-6" aria-hidden>
         <div className="flex flex-col gap-2.5">
           {[70, 55, 62, 48, 58].map((w, i) => (
-            <span key={i} className={`h-2.5 rounded-full ${i === 0 ? "bg-lime/80" : "bg-whiteout/10"}`} style={{ width: `${w}%` }} />
+            <span key={i} className={`h-2.5 rounded-full ${i === 0 ? "bg-accent/80" : "bg-whiteout/10"}`} style={{ width: `${w}%` }} />
           ))}
         </div>
         <div className="flex flex-col gap-3">
           <div className="flex flex-1 items-end gap-1.5 rounded-xl bg-whiteout/[0.04] p-3">
             {[30, 45, 38, 60, 52, 70, 64, 82, 76, 90].map((h, i) => (
-              <span key={i} className={`flex-1 rounded-sm ${i === 9 ? "bg-lime" : "bg-whiteout/15"}`} style={{ height: `${h}%` }} />
+              <span key={i} className={`flex-1 rounded-sm ${i === 9 ? "bg-accent" : "bg-whiteout/15"}`} style={{ height: `${h}%` }} />
             ))}
           </div>
           <div className="grid grid-cols-3 gap-2">
@@ -99,7 +99,7 @@ export default function Products() {
                 </ul>
                 <a
                   href="#contact"
-                  className="t-button mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-stone px-5 py-3.5 text-whiteout transition hover:bg-lime hover:text-stone"
+                  className="t-button mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-stone px-5 py-3.5 text-whiteout transition hover:bg-accent hover:text-accent-ink"
                 >
                   Request a {p.name} demo <ArrowUpRight size={16} />
                 </a>

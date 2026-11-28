@@ -62,7 +62,7 @@ export default function Hero() {
         <div ref={hint} className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 pb-10 text-center">
           <p className="t-label text-whiteout/70">Intelligence Without Limits · scroll</p>
           <div className="h-12 w-px overflow-hidden bg-whiteout/20">
-            <div className="h-5 w-px animate-[drop_1.8s_ease-in-out_infinite] bg-lime" />
+            <div className="h-5 w-px animate-[drop_1.8s_ease-in-out_infinite] bg-accent" />
           </div>
         </div>
 
@@ -70,7 +70,7 @@ export default function Hero() {
         <div ref={top} className="cinema-bar-static absolute inset-x-0 top-0 z-10 flex items-end bg-stone" style={{ transform: "translateY(-100%)" }}>
           <div className="mx-auto flex w-full max-w-[1680px] items-center justify-between px-5 pb-4 md:px-10 md:pb-5">
             <div className="t-label flex items-center gap-3">
-              <span className="text-lime">01</span>
+              <span className="text-accent">01</span>
               <span className="h-px w-10 bg-whiteout/30" />
               <span className="text-whiteout/70">Intelligent world</span>
             </div>
@@ -79,8 +79,8 @@ export default function Hero() {
         </div>
         <div ref={bottom} className="cinema-bar-static absolute inset-x-0 bottom-0 z-10 bg-stone" style={{ transform: "translateY(100%)" }}>
           <div className="mx-auto flex w-full max-w-[1680px] flex-col gap-6 px-5 pt-6 md:gap-7 md:px-10 md:pt-8">
-            <h1 id="hero-h" className="t-hero max-w-[18ch] text-whiteout">
-              What if you knew before it <span className="text-lime">happened?</span>
+            <h1 id="hero-h" className="t-hero blend max-w-[18ch]">
+              What if you knew before it <span className="text-accent">happened?</span>
             </h1>
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <p className="t-body max-w-xl text-whiteout/70">

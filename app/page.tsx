@@ -36,7 +36,7 @@ export default function Home() {
           film={films.businessIntelligence}
           headline={
             <>
-              Your business generates information every day. <span className="text-lime">We help you understand what it means.</span>
+              Your business generates information every day. <span className="text-accent">We help you understand what it means.</span>
             </>
           }
           body="Sales, stock, staff and cash already tell a story. CHIWIQ turns that information into plain-language insight and clear next steps, starting with CROP and CIRP."
@@ -54,7 +54,7 @@ export default function Home() {
           film={films.predictiveIntelligence}
           headline={
             <>
-              Not every risk comes with a warning. <span className="text-lime">Intelligence helps you see further.</span>
+              Not every risk comes with a warning. <span className="text-accent">Intelligence helps you see further.</span>
             </>
           }
           body="Computer vision and monitoring can notice what people miss, like a machine running hotter than usual, and flag it for a person to inspect before it becomes an expensive failure."
@@ -70,7 +70,7 @@ export default function Home() {
           film={films.realityAsAnApi}
           headline={
             <>
-              Reality is no longer something we simply observe. <span className="text-lime">We can explore, understand and interact with it.</span>
+              Reality is no longer something we simply observe. <span className="text-accent">We can explore, understand and interact with it.</span>
             </>
           }
           body="Our long-term platform thesis: live digital twins of real places that you can question in plain language, replay, simulate and, with permission, connect back to real systems."
@@ -86,7 +86,7 @@ export default function Home() {
           film={films.spatialIntelligence}
           headline={
             <>
-              What if intelligence <span className="text-lime">wasn&apos;t confined to a screen?</span>
+              What if intelligence <span className="text-accent">wasn&apos;t confined to a screen?</span>
             </>
           }
           body="Spatial computing lets teams stand around information instead of staring at it: rotating a model with their hands, opening it up, pointing at the part that matters."
