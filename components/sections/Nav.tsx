@@ -15,7 +15,7 @@ const links = [
 /** Wordmark: CHIWIQ with the lime signal bar under the Q, as on the uniforms in the films. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`relative inline-flex font-display font-bold tracking-[0.14em] ${className}`}>
+    <span className={`relative inline-flex font-display font-semibold tracking-[0.12em] ${className}`}>
       CHIWI<span className="relative">Q<span className="absolute -right-[0.05em] -bottom-[0.18em] h-[0.12em] w-[0.9em] bg-lime" /></span>
     </span>
   );
@@ -46,12 +46,12 @@ export default function Nav() {
     <header ref={header} className="fixed inset-x-0 top-0 z-50">
       <nav aria-label="Primary" className={`mx-auto flex h-16 max-w-[1680px] items-center justify-between px-5 transition-colors duration-300 md:h-20 md:px-10 ${tone === "light" ? "text-stone" : "text-whiteout"}`}>
         <a href="#top" aria-label="CHIWIQ home">
-          <Logo className="text-base" />
+          <Logo className="text-[17px]" />
         </a>
         <ul className="hidden items-center gap-8 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="mono text-[11px] opacity-80 transition hover:opacity-100">
+              <a href={l.href} className="t-nav opacity-75 transition hover:opacity-100">
                 {l.label}
               </a>
             </li>
@@ -62,7 +62,7 @@ export default function Nav() {
             onClick={toggleSound}
             aria-pressed={sound}
             aria-label={sound ? "Turn sound off" : "Turn sound on"}
-            className="mono flex items-center gap-2.5 rounded-full border border-current/25 py-2 pr-3.5 pl-3 text-[10px] transition hover:border-lime"
+            className="t-label flex items-center gap-2.5 rounded-full border border-current/25 py-2 pr-4 pl-3 transition hover:border-lime"
           >
             <span className="flex h-3 items-end gap-[2px]" aria-hidden>
               {[0, 1, 2, 3].map((i) => (
@@ -87,7 +87,7 @@ export default function Nav() {
         <ul className="flex flex-col gap-1 bg-stone px-5 pt-2 pb-6 lg:hidden">
           {links.map((l) => (
             <li key={l.href}>
-              <a onClick={() => setOpen(false)} href={l.href} className="display block py-2 text-3xl text-whiteout">
+              <a onClick={() => setOpen(false)} href={l.href} className="block py-2 font-display text-3xl font-medium tracking-tight text-whiteout">
                 {l.label}
               </a>
             </li>

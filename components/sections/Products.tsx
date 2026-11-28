@@ -53,8 +53,8 @@ function Shot({ ready, src, name }: { ready: boolean; src: string; name: string 
         </div>
       </div>
       <div className="flex items-end justify-between gap-4">
-        <div className="display text-5xl md:text-6xl">{name}</div>
-        <div className="mono text-right text-[10px] text-whiteout/45">Product screenshot<br />coming soon</div>
+        <div className="font-display text-5xl font-semibold tracking-[-0.04em] md:text-6xl">{name}</div>
+        <div className="t-label text-right text-whiteout/45">Product screenshot<br />coming soon</div>
       </div>
     </div>
   );
@@ -66,12 +66,12 @@ export default function Products() {
       <div className="mx-auto max-w-[1680px] px-5 py-28 md:px-10 md:py-40">
         <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <div data-r className="mono text-[11px] text-ash">Products</div>
-            <h2 id="products-h" data-r className="display mt-5 text-[12vw] md:text-[6vw]">
+            <div data-r className="t-label text-ash">Products</div>
+            <h2 id="products-h" data-r className="t-section mt-5">
               Shipping today.
             </h2>
           </div>
-          <p data-r className="max-w-md text-lg leading-relaxed text-ash-dark">
+          <p data-r className="t-body max-w-md text-ash-dark">
             Two operating platforms, already running real businesses. They are the foundation of everything else on this
             page.
           </p>
@@ -85,23 +85,23 @@ export default function Products() {
               </div>
               <div className="flex flex-1 flex-col gap-6 p-7 md:p-10">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="mono text-[11px] text-ash">{p.sector}</span>
+                  <span className="t-label text-ash">{p.sector}</span>
                   <StatusBadge status="live" />
                 </div>
-                <h3 className="display text-4xl md:text-5xl">{p.line}</h3>
-                <p className="max-w-xl leading-relaxed text-ash-dark">{p.body}</p>
+                <h3 className="t-product max-w-[22ch]">{p.line}</h3>
+                <p className="t-body max-w-xl text-ash-dark">{p.body}</p>
                 <ul className="flex flex-wrap gap-2">
                   {p.parts.map((x) => (
-                    <li key={x} className="rounded-full border border-line-light px-3 py-1.5 text-sm text-ash-dark">
+                    <li key={x} className="t-nav rounded-full border border-line-light px-3.5 py-1.5 text-ash-dark">
                       {x}
                     </li>
                   ))}
                 </ul>
                 <a
                   href="#contact"
-                  className="mono mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-stone px-5 py-3 text-[11px] text-whiteout transition hover:bg-lime hover:text-stone"
+                  className="t-button mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-stone px-5 py-3.5 text-whiteout transition hover:bg-lime hover:text-stone"
                 >
-                  Request a {p.name} demo <ArrowUpRight size={14} />
+                  Request a {p.name} demo <ArrowUpRight size={16} />
                 </a>
               </div>
             </article>

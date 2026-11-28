@@ -67,8 +67,8 @@ const frag = /* glsl */ `
     float r = length(gl_PointCoord - 0.5);
     if (r > 0.5) discard;
     float a = smoothstep(0.5, 0.0, r);
-    vec3 titanium = vec3(0.78, 0.81, 0.85);
-    vec3 lime = vec3(0.78, 1.0, 0.0);
+    vec3 titanium = vec3(0.953, 0.953, 0.933); // whiteout
+    vec3 lime = vec3(0.784, 0.941, 0.235); // #c8f03c
     vec3 col = mix(titanium, lime, clamp(vLime, 0.0, 1.0));
     float depthFade = smoothstep(5.2, 3.2, vDepth);
     gl_FragColor = vec4(col * vGlow * 0.75, a * (0.18 + 0.5 * depthFade));
@@ -156,7 +156,7 @@ export default function IntelligenceCore({
       </group>
       <mesh ref={halo}>
         <sphereGeometry args={[1, 48, 48]} />
-        <meshBasicMaterial color="#c8ff00" transparent opacity={0} side={THREE.BackSide} depthWrite={false} />
+        <meshBasicMaterial color="#c8f03c" transparent opacity={0} side={THREE.BackSide} depthWrite={false} />
       </mesh>
     </>
   );

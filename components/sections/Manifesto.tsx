@@ -21,12 +21,12 @@ const REEL: { href: string; n: string; t: string; film: (typeof films)[keyof typ
 export default function Manifesto() {
   return (
     <section id="story" data-tone="light" aria-labelledby="why-h" className="relative bg-whiteout text-stone">
-      <div className="mx-auto max-w-[1680px] px-5 pt-28 pb-24 md:px-10 md:pt-40">
+      <div className="mx-auto max-w-[1680px] px-5 pt-32 pb-28 md:px-10 md:pt-48">
         <Reveal className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-          <h2 id="why-h" data-r className="display text-[11vw] md:text-[6.2vw]">
+          <h2 id="why-h" data-r className="t-chapter max-w-[14ch]">
             Our technology is not the <span className="text-ash">destination.</span>
           </h2>
-          <p data-r className="max-w-lg text-lg leading-relaxed text-ash-dark">
+          <p data-r className="t-body max-w-md text-ash-dark">
             CHIWIQ is an intelligent systems company. We connect digital intelligence with the physical world so people can
             see further, act earlier and achieve more. These are the reasons we build.
           </p>
@@ -35,10 +35,10 @@ export default function Manifesto() {
         <Reveal as="ul" className="mt-20 grid gap-px overflow-hidden rounded-[28px] bg-line-light md:grid-cols-2 lg:grid-cols-4" stagger={0.1}>
           {PILLARS.map((p, i) => (
             <li key={p.t} data-r className="flex min-h-[240px] flex-col justify-between gap-10 bg-whiteout-2 p-7 md:p-8">
-              <span className="mono text-[11px] text-ash">0{i + 1}</span>
+              <span className="t-label text-ash">0{i + 1}</span>
               <div>
-                <h3 className="display text-3xl">{p.t}</h3>
-                <p className="mt-3 leading-relaxed text-ash-dark">{p.d}</p>
+                <h3 className="t-product">{p.t}</h3>
+                <p className="t-body mt-3 text-ash-dark">{p.d}</p>
               </div>
             </li>
           ))}
@@ -48,8 +48,8 @@ export default function Manifesto() {
       {/* reel of what's ahead */}
       <div className="mx-auto max-w-[1680px] px-5 pb-28 md:px-10 md:pb-40">
         <Reveal className="flex items-end justify-between gap-6">
-          <h3 data-r className="display text-4xl md:text-5xl">The story ahead</h3>
-          <p data-r className="mono hidden text-[11px] text-ash md:block">Five chapters · shipping today to long-term research</p>
+          <h3 data-r className="t-section">The story ahead</h3>
+          <p data-r className="t-label hidden text-ash md:block">Five chapters · shipping today to long-term research</p>
         </Reveal>
         <Reveal as="ol" className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-5" stagger={0.08}>
           {REEL.map((r) => (
@@ -66,15 +66,15 @@ export default function Manifesto() {
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center text-center">
-                      <span className="mono px-4 text-[10px] text-whiteout/50">Film in production</span>
+                      <span className="t-label px-4 text-whiteout/50">Film in production</span>
                     </div>
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-stone/80 via-transparent to-transparent" />
-                  <span className="display absolute bottom-3 left-4 text-4xl text-whiteout">{r.n}</span>
+                  <span className="t-label absolute bottom-4 left-4 text-whiteout">{r.n}</span>
                   <span className="absolute top-3 right-3 h-2 w-2 rounded-full bg-lime opacity-0 transition group-hover:opacity-100" />
                 </div>
                 <div className="mt-3 flex flex-col gap-2">
-                  <span className="font-medium">{r.t}</span>
+                  <span className="text-[17px] font-medium tracking-tight">{r.t}</span>
                   <StatusBadge status={r.status} className="w-fit text-stone" />
                 </div>
               </a>

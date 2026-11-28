@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* CHIWIQ — Blackstone & Whiteout, with acid lime reserved for intelligence signals. */
+/* CHIWIQ palette: Blackstone #0E0E0C and Whiteout #F3F3EE. Acid lime #C8F03C only for intelligence signals and key highlights. */
 @theme {
   --color-stone: #0e0e0c;
   --color-stone-2: #161613;
@@ -51,26 +51,57 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-.display {
-  font-family: var(--font-display);
-  letter-spacing: -0.045em;
-  line-height: 0.92;
-  font-weight: 600;
+/* ================= Typography system =================
+ * Space Grotesk — headlines & cinematic statements (weight 600, -0.04em)
+ * Inter         — paragraphs, navigation, buttons, product copy (lh 1.6)
+ * IBM Plex Mono — technical labels, digital-twin & data readouts
+ * Sizes are fluid: clamp(mobile, fluid, desktop-max).
+ */
+:root {
+  --t-hero: clamp(3rem, 2rem + 5vw, 6.5rem);          /* 48 → 104px */
+  --t-chapter: clamp(2.5rem, 1.6rem + 4vw, 5rem);       /* 40 → 80px  */
+  --t-section: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);  /* 36 → 56px  */
+  --t-product: clamp(1.75rem, 1.3rem + 1vw, 2.25rem);   /* 28 → 36px  */
+  --t-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);    /* 16 → 18px  */
+  --t-nav: 0.9375rem;                                    /* 15px */
+  --t-button: 1rem;                                      /* 16px */
+  --t-label: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem); /* 12 → 13px */
 }
 
-.mono {
-  font-family: var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.display,
+.t-hero, .t-statement, .t-chapter, .t-section, .t-product {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-wrap: balance;
 }
+.t-hero, .t-statement { font-size: var(--t-hero); line-height: 1; letter-spacing: -0.04em; }
+.t-chapter { font-size: var(--t-chapter); line-height: 1.02; letter-spacing: -0.04em; }
+.t-section { font-size: var(--t-section); line-height: 1.05; letter-spacing: -0.035em; }
+.t-product { font-size: var(--t-product); line-height: 1.12; letter-spacing: -0.025em; font-weight: 500; }
+.display { letter-spacing: -0.03em; line-height: 1.05; }
+
+.t-body { font-family: var(--font-sans); font-size: var(--t-body); line-height: 1.6; }
+.t-nav { font-family: var(--font-sans); font-size: var(--t-nav); font-weight: 400; letter-spacing: -0.005em; }
+.t-button { font-family: var(--font-sans); font-size: var(--t-button); font-weight: 500; letter-spacing: -0.01em; line-height: 1; }
+
+/* Technical labels: mono, sentence case, slightly open */
+.mono, .t-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+
 
 /* ---------- Cinema mode ----------
  * --band is the picture height (widescreen, 2.39:1, clamped so text always fits);
  * --bar is each letterbox bar. Text lives only in the bars. */
 :root {
-  --band: clamp(50svh, calc(100vw / 2.39), calc(100svh - 330px));
-  --bar-top: calc((100svh - var(--band)) * 0.36);
-  --bar-bottom: calc((100svh - var(--band)) * 0.64);
+  --band: clamp(50svh, calc(100vw / 2.39), calc(100svh - 270px));
+  --bar-top: calc((100svh - var(--band)) * 0.4);
+  --bar-bottom: calc((100svh - var(--band)) * 0.6);
 }
 @media (max-width: 768px) {
   :root {
@@ -95,10 +126,7 @@ h1, h2, h3 {
   top: calc((var(--bar-top) - var(--bar-bottom)) / 2);
   height: 100svh;
 }
-.bar-title {
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-}
+
 .cinema-bottom,
 .cinema-bar-static.bottom-0 {
   overflow: hidden;

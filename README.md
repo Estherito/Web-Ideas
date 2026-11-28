@@ -4,7 +4,23 @@ A scroll-driven story told through five films, built with Next.js 15, React 19, 
 React Three Fiber (for the AI assistant's particle core).
 
 **Palette:** Blackstone `#0E0E0C` · Whiteout `#F3F3EE` · Acid lime `#C8F03C` (signals and highlights only)
-**Type:** Inter Tight (display) · Inter (body) · JetBrains Mono (labels)
+**Type:**
+- Space Grotesk 600 for headlines and cinematic statements (letter-spacing -0.04em)
+- Inter for paragraphs, navigation, buttons and product copy (line-height 1.6)
+- IBM Plex Mono for technical labels, digital-twin and data readouts
+
+| Role | Class | Size (clamp) |
+|---|---|---|
+| Hero / cinematic statement | `.t-hero`, `.t-statement` | 48 → 104px |
+| Chapter headline | `.t-chapter` | 40 → 80px |
+| Section heading | `.t-section` | 36 → 56px |
+| Product heading | `.t-product` | 28 → 36px |
+| Body | `.t-body` | 16 → 18px |
+| Navigation | `.t-nav` | 15px |
+| Button | `.t-button` | 16px |
+| Technical label | `.t-label` | 12 → 13px |
+
+Tokens live in `app/globals.css` (`--t-*`).
 
 ```bash
 npm install

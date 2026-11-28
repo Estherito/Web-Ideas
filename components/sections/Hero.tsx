@@ -1,10 +1,10 @@
 "use client";
 import { useRef } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
 import { films } from "@/lib/assets";
 import { useMedia } from "@/lib/media";
 import { easeInOut, range, useProgress } from "@/lib/progress";
 import Film from "@/components/ui/Film";
+import { FilmButton, PrimaryLink } from "@/components/ui/Buttons";
 
 /**
  * Opening. The city film plays *inside* the letters of CHIWIQ. Scrolling pushes
@@ -36,7 +36,19 @@ export default function Hero() {
   });
 
   return (
-    <section ref={ref} id="top" data-tone="dark" aria-labelledby="hero-h" className="relative h-[330vh] bg-stone">
+    <section
+      ref={ref}
+      id="top"
+      data-tone="dark"
+      aria-labelledby="hero-h"
+      className="relative h-[330vh] bg-stone"
+      style={{
+        // the opening frame gives the headline a taller bottom bar
+        ["--band" as string]: "clamp(34svh, calc(100vw / 2.39), calc(100svh - 470px))",
+        ["--bar-top" as string]: "calc((100svh - var(--band)) * 0.24)",
+        ["--bar-bottom" as string]: "calc((100svh - var(--band)) * 0.76)",
+      }}
+    >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div ref={film} className="film-center will-change-transform" style={{ transform: "scale(1.25)" }}>
           <Film film={films.intelligentWorld} eager position="45% 45%" />
@@ -44,11 +56,11 @@ export default function Hero() {
 
         {/* the knockout: dark plate with letters the film shows through */}
         <div ref={mask} className="knockout absolute inset-0 flex items-center justify-center will-change-transform" style={{ transformOrigin: "47.5% 50%" }} aria-hidden>
-          <span className="display select-none text-[27vw] leading-none tracking-[-0.06em] text-white">CHIWIQ</span>
+          <span className="select-none font-display text-[26vw] leading-none font-semibold tracking-[-0.06em] text-white">CHIWIQ</span>
         </div>
 
         <div ref={hint} className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 pb-10 text-center">
-          <p className="mono text-[11px] text-whiteout/70">Intelligence Without Limits</p>
+          <p className="t-label text-whiteout/70">Intelligence Without Limits · scroll</p>
           <div className="h-12 w-px overflow-hidden bg-whiteout/20">
             <div className="h-5 w-px animate-[drop_1.8s_ease-in-out_infinite] bg-lime" />
           </div>
@@ -57,37 +69,27 @@ export default function Hero() {
         {/* letterbox: the opening question */}
         <div ref={top} className="cinema-bar-static absolute inset-x-0 top-0 z-10 flex items-end bg-stone" style={{ transform: "translateY(-100%)" }}>
           <div className="mx-auto flex w-full max-w-[1680px] items-center justify-between px-5 pb-4 md:px-10 md:pb-5">
-            <div className="mono flex items-center gap-3 text-[11px]">
+            <div className="t-label flex items-center gap-3">
               <span className="text-lime">01</span>
               <span className="h-px w-10 bg-whiteout/30" />
               <span className="text-whiteout/70">Intelligent world</span>
             </div>
-            <span className="mono hidden text-[10px] text-whiteout/45 md:inline">6.5244° N · 3.3792° E</span>
+            <span className="t-label hidden text-whiteout/45 md:inline">6.5244° N · 3.3792° E</span>
           </div>
         </div>
         <div ref={bottom} className="cinema-bar-static absolute inset-x-0 bottom-0 z-10 bg-stone" style={{ transform: "translateY(100%)" }}>
-          <div className="mx-auto grid w-full max-w-[1680px] gap-4 px-5 pt-5 md:grid-cols-[1.35fr_1fr] md:items-start md:gap-12 md:px-10 md:pt-7">
-            <h1 id="hero-h" className="display bar-title text-[8.4vw] text-whiteout md:text-[3.3vw]">
+          <div className="mx-auto flex w-full max-w-[1680px] flex-col gap-6 px-5 pt-6 md:gap-7 md:px-10 md:pt-8">
+            <h1 id="hero-h" className="t-hero max-w-[18ch] text-whiteout">
               What if you knew before it <span className="text-lime">happened?</span>
             </h1>
-            <div className="flex flex-col gap-4">
-              <p className="max-w-lg text-sm leading-relaxed text-whiteout/70 md:text-[15px]">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <p className="t-body max-w-xl text-whiteout/70">
                 Intelligence that helps you protect what matters: understand your operations, prevent avoidable losses and
                 act earlier.
               </p>
               <div className="flex flex-wrap gap-3">
-                <a href="#products" className="mono inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2.5 text-[10px] text-stone">
-                  CROP &amp; CIRP <ArrowUpRight size={13} />
-                </a>
-                <button
-                  onClick={() => openTheater(films.intelligentWorld)}
-                  className="mono inline-flex items-center gap-2 rounded-full border border-whiteout/25 py-2 pr-4 pl-2 text-[10px] text-whiteout transition hover:border-lime hover:text-lime"
-                >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-lime text-stone">
-                    <Play size={11} fill="currentColor" />
-                  </span>
-                  Watch the film
-                </button>
+                <PrimaryLink href="#products">Explore CROP &amp; CIRP</PrimaryLink>
+                <FilmButton onClick={() => openTheater(films.intelligentWorld)} />
               </div>
             </div>
           </div>

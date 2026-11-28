@@ -17,16 +17,16 @@ export default function Embodied() {
           <div data-r>
             <Kicker n="06" title="Embodied intelligence" />
           </div>
-          <h2 id="embodied-h" data-r className="display mt-8 text-[11vw] md:text-[5.6vw]">
+          <h2 id="embodied-h" data-r className="t-chapter mt-8 max-w-[14ch]">
             From digital intelligence to <span className="text-lime">physical capability.</span>
           </h2>
-          <p data-r className="mt-8 max-w-lg text-lg leading-relaxed text-whiteout/75">
+          <p data-r className="t-body mt-8 max-w-md text-whiteout/75">
             Our long-term ambition is to bring intelligence into the physical world: service robots that work beside
             people, respond to instructions and move with care.
           </p>
           <div data-r className="mt-8 flex flex-wrap items-center gap-3">
             <StatusBadge status="concept" className="text-whiteout" />
-            <span className="mono text-[10px] text-whiteout/50">Long-term research</span>
+            <span className="t-label text-whiteout/50">Long-term research</span>
           </div>
         </Reveal>
 
@@ -51,7 +51,7 @@ export default function Embodied() {
             <circle cx="164" cy="70" r="5" fill="#c8f03c" className="signal" style={{ opacity: seen ? 1 : 0, transition: "opacity .4s 2.8s" }} />
             <circle cx="164" cy="70" r="26" fill="none" stroke="#c8f03c" strokeDasharray="3 5" opacity="0.6" />
           </svg>
-          <div className="mono absolute top-5 left-5 text-[10px] text-whiteout/60">Chapter 06 · film in production</div>
+          <div className="t-label absolute top-5 left-5 text-whiteout/60">Chapter 06 · film in production</div>
           <div className="brackets inset-4" />
         </div>
       </div>

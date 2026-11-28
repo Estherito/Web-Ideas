@@ -28,7 +28,7 @@ export default function Theater() {
     <div role="dialog" aria-modal="true" aria-label={`${theater.chapter} film`} className="theater fixed inset-0 z-[90] flex items-center justify-center bg-black">
       <video className="h-full w-full object-contain" src={src.mp4} poster={src.poster} autoPlay controls playsInline loop />
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent p-5 md:p-8">
-        <div className="mono text-[11px] text-whiteout/80">
+        <div className="t-label text-whiteout/80">
           <span className="text-lime">{theater.id}</span> — {theater.chapter}
         </div>
       </div>

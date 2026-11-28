@@ -48,7 +48,7 @@ export default function Rail() {
         {ITEMS.map((i, k) => (
           <li key={i.id}>
             <a href={`#${i.id}`} className="group flex items-center gap-3" aria-current={active === i.id ? "step" : undefined}>
-              <span className={`mono text-[9px] transition-opacity opacity-0 group-hover:opacity-90`}>
+              <span className={`t-label transition-opacity opacity-0 group-hover:opacity-90`}>
                 {String(k + 1).padStart(2, "0")} {i.label}
               </span>
               <span className={`block h-px transition-all duration-500 ${active === i.id ? "w-7 bg-lime" : "w-3 bg-current opacity-40"}`} />

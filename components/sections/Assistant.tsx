@@ -105,7 +105,7 @@ export default function Assistant() {
         <Reveal className="flex flex-wrap items-end justify-between gap-8">
           <div>
             <Kicker n="02" title="Your own intelligence" className="text-whiteout" />
-            <h2 id="ai-h" data-r className="font-display mt-8 text-5xl leading-[0.95] font-semibold tracking-tight md:text-8xl">
+            <h2 id="ai-h" data-r className="t-chapter mt-8">
               Your vision.
               <br />
               <span className="text-lime">Your intelligence.</span>
@@ -113,7 +113,7 @@ export default function Assistant() {
           </div>
           <div data-r className="max-w-md">
             <StatusBadge status="concept" className="text-whiteout" />
-            <p className="mt-4 text-lg leading-relaxed text-titanium">
+            <p className="t-body mt-5 text-titanium">
               The light you saw at the end of that dashboard is where this begins. Imagine intelligence that understands
               your goals, and making it your own. Configure a future CHIWIQ assistant and ask it something.
             </p>
@@ -127,8 +127,8 @@ export default function Assistant() {
               <IntelligenceCore state={core} voice={voice} mobile={mobile} />
             </Stage>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 text-center">
-              <div className="font-display text-2xl tracking-wide">Chiwiq Intelligence</div>
-              <div className="mono mt-2 text-[11px] text-lime" aria-live="polite">
+              <div className="t-product">CHIWIQ Intelligence</div>
+              <div className="t-label mt-2 text-lime" aria-live="polite">
                 {label}
                 {state !== "idle" && <span className="blink">_</span>}
               </div>
@@ -136,12 +136,12 @@ export default function Assistant() {
             {!activated && (
               <button
                 onClick={() => ask(SCRIPT[industry][0].q, SCRIPT[industry][0].a)}
-                className="mono absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-lime bg-obsidian/40 px-6 py-3 text-[12px] text-lime backdrop-blur transition hover:bg-lime hover:text-obsidian"
+                className="t-button absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-lime bg-obsidian/40 px-7 py-4 text-lime transition hover:bg-lime hover:text-obsidian"
               >
                 Activate
               </button>
             )}
-            <div className="mono pointer-events-none absolute top-4 left-4 space-y-1 text-[10px] text-titanium-dim">
+            <div className="t-label pointer-events-none absolute top-5 left-5 space-y-1 text-titanium-dim">
               {(["idle", "listening", "thinking", "responding"] as const).map((s) => (
                 <div key={s} className={state === s ? "text-lime" : ""}>
                   {state === s ? "▸" : " "} {s}
@@ -153,7 +153,7 @@ export default function Assistant() {
           {/* configurator + chat */}
           <div className="flex flex-col gap-4">
             <fieldset className="glass p-5">
-              <legend className="mono px-1 text-[10px] text-titanium-dim">01 · Industry</legend>
+              <legend className="t-label px-1 text-titanium-dim">01 · Industry</legend>
               <div className="flex flex-wrap gap-2">
                 {INDUSTRIES.map((i) => (
                   <button
@@ -163,7 +163,7 @@ export default function Assistant() {
                       setLog([]);
                     }}
                     aria-pressed={industry === i}
-                    className={`mono border px-3 py-2 text-[11px] transition ${industry === i ? "border-lime bg-lime text-obsidian" : "border-titanium-line text-titanium hover:border-titanium"}`}
+                    className={`t-nav rounded-full border px-4 py-2 transition ${industry === i ? "border-lime bg-lime text-obsidian" : "border-titanium-line text-titanium hover:border-titanium"}`}
                   >
                     {i}
                   </button>
@@ -171,7 +171,7 @@ export default function Assistant() {
               </div>
             </fieldset>
             <fieldset className="glass p-5">
-              <legend className="mono px-1 text-[10px] text-titanium-dim">02 · Capabilities</legend>
+              <legend className="t-label px-1 text-titanium-dim">02 · Capabilities</legend>
               <div className="flex flex-wrap gap-2">
                 {CAPS.map((c) => {
                   const on = caps.includes(c);
@@ -180,7 +180,7 @@ export default function Assistant() {
                       key={c}
                       onClick={() => setCaps((x) => (on ? x.filter((y) => y !== c) : [...x, c]))}
                       aria-pressed={on}
-                      className={`mono flex items-center gap-2 border px-3 py-2 text-[11px] transition ${on ? "border-lime/60 text-lime" : "border-titanium-line text-titanium-dim"}`}
+                      className={`t-nav flex items-center gap-2 rounded-full border px-4 py-2 transition ${on ? "border-lime/60 text-lime" : "border-titanium-line text-titanium-dim"}`}
                     >
                       <span className={`h-2 w-2 border ${on ? "border-lime bg-lime" : "border-titanium-dim"}`} />
                       {c}
@@ -190,13 +190,13 @@ export default function Assistant() {
               </div>
             </fieldset>
             <div className="glass flex min-h-[340px] flex-1 flex-col p-5">
-              <div className="mono flex items-center justify-between text-[10px] text-titanium-dim">
+              <div className="t-label flex items-center justify-between text-titanium-dim">
                 <span>03 · Conversation</span>
                 <span>Simulated · future concept</span>
               </div>
               <div ref={scroller} className="mt-4 max-h-[300px] flex-1 space-y-3 overflow-y-auto pr-1" aria-live="polite">
                 {log.length === 0 && (
-                  <p className="text-sm text-titanium-dim">
+                  <p className="t-body text-titanium-dim">
                     Your {industry.toLowerCase()} assistant is configured with {caps.length || "no"} capabilit
                     {caps.length === 1 ? "y" : "ies"}. Pick a question below.
                   </p>
@@ -204,7 +204,7 @@ export default function Assistant() {
                 {log.map((m, i) => (
                   <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>
                     <p
-                      className={`max-w-[90%] px-4 py-3 text-sm leading-relaxed ${
+                      className={`t-body max-w-[90%] px-4 py-3 ${
                         m.role === "user" ? "bg-titanium/10 text-paper" : "border-l-2 border-lime text-titanium"
                       }`}
                     >
@@ -219,13 +219,13 @@ export default function Assistant() {
                     key={s.q}
                     onClick={() => ask(s.q, s.a)}
                     disabled={state !== "idle"}
-                    className="flex items-center gap-2 border border-titanium-line px-3 py-2 text-left text-xs text-titanium transition hover:border-lime hover:text-lime disabled:opacity-40"
+                    className="t-nav flex items-center gap-2 rounded-full border border-titanium-line px-4 py-2 text-left text-titanium transition hover:border-lime hover:text-lime disabled:opacity-40"
                   >
                     <Send size={11} /> {s.q}
                   </button>
                 ))}
               </div>
-              <div className="mono mt-4 flex items-center gap-2 text-[9px] text-titanium-dim">
+              <div className="t-label mt-4 flex items-center gap-2 text-titanium-dim">
                 <Mic size={11} /> Voice, permissions and real actions would always require owner approval.
               </div>
             </div>

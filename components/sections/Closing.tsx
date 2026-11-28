@@ -14,8 +14,12 @@ export default function Closing() {
   const bg = useRef<HTMLDivElement>(null);
 
   useProgress(ref, (p) => {
-    if (a.current) a.current.style.opacity = String(1 - range(p, 0.3, 0.45) * 0.85);
-    const kb = range(p, 0.28, 0.5);
+    const out = range(p, 0.22, 0.36);
+    if (a.current) {
+      a.current.style.opacity = String(1 - out);
+      a.current.style.transform = `translateY(${-out * 40}px)`;
+    }
+    const kb = range(p, 0.34, 0.5);
     if (b.current) {
       b.current.style.opacity = String(kb);
       b.current.style.transform = `translateY(${(1 - kb) * 40}px)`;
@@ -32,17 +36,17 @@ export default function Closing() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-stone via-stone/30 to-stone" />
         <div className="relative px-5 text-center">
-          <h2 id="closing-h" className="display text-[11vw] text-whiteout md:text-[7vw]">
-            <span ref={a} className="block">
+          <h2 id="closing-h" className="t-statement mx-auto grid max-w-[16ch] text-whiteout">
+            <span ref={a} className="col-start-1 row-start-1 block">
               They say the sky is the limit.
             </span>
-            <span ref={b} className="block" style={{ opacity: 0 }}>
+            <span ref={b} className="col-start-1 row-start-1 block" style={{ opacity: 0 }}>
               We believe the sky is <span className="text-lime">our starting point.</span>
             </span>
           </h2>
           <div ref={logo} className="mt-14 flex flex-col items-center gap-4" style={{ opacity: 0 }}>
             <Logo className="text-3xl text-whiteout md:text-4xl" />
-            <p className="mono text-[11px] text-whiteout/60">Intelligence Without Limits.</p>
+            <p className="t-label text-whiteout/60">Intelligence Without Limits.</p>
           </div>
         </div>
       </div>

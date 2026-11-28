@@ -14,7 +14,7 @@ export default function Contact() {
     <footer data-tone="light" id="contact" className="relative bg-whiteout text-stone">
       <div className="mx-auto max-w-[1680px] px-5 py-28 md:px-10 md:py-36">
         <Reveal>
-          <h2 data-r className="display text-[12vw] md:text-[6vw]">
+          <h2 data-r className="t-section">
             Let&apos;s build what&apos;s next.
           </h2>
         </Reveal>
@@ -27,11 +27,11 @@ export default function Contact() {
               className="group flex min-h-[260px] flex-col justify-between rounded-[28px] bg-whiteout-2 p-8 transition-colors hover:bg-stone hover:text-whiteout"
             >
               <div>
-                <div className="mono text-[10px] text-ash">{c.k}</div>
-                <h3 className="display mt-4 text-4xl">{c.t}</h3>
-                <p className="mt-3 text-ash-dark transition-colors group-hover:text-whiteout/70">{c.d}</p>
+                <div className="t-label text-ash">{c.k}</div>
+                <h3 className="t-product mt-4">{c.t}</h3>
+                <p className="t-body mt-3 text-ash-dark transition-colors group-hover:text-whiteout/70">{c.d}</p>
               </div>
-              <span className="mono mt-8 inline-flex items-center gap-2 text-[11px]">
+              <span className="t-button mt-8 inline-flex items-center gap-2">
                 {CONTACT_EMAIL} <ArrowUpRight size={14} className="transition group-hover:text-lime" />
               </span>
             </a>
@@ -39,7 +39,7 @@ export default function Contact() {
         </Reveal>
         <div className="mt-24 flex flex-col justify-between gap-6 border-t border-line-light pt-8 md:flex-row md:items-center">
           <Logo className="text-lg" />
-          <p className="mono max-w-2xl text-[10px] leading-relaxed text-ash">
+          <p className="t-label max-w-2xl text-ash">
             Films on this site are AI-generated concept visualisations. Research concepts are labelled and are not commercial
             products. © {new Date().getFullYear()} CHIWIQ
           </p>
