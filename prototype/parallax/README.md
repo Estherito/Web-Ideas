@@ -13,32 +13,40 @@ python3 -m http.server 4173
 
 Open <http://localhost:4173>. Add `?debug` to see layer outlines and live engine state.
 
-## What it demonstrates
+## Pages
 
-| Scene | Technique | Transition in |
-|---|---|---|
-| `s01-horizon` | Layered parallax (6 depth layers, keyframed camera, pointer drift on desktop) | n/a |
-| `s02-threshold` | Scroll-controlled image sequence (96 frames, holds, progressive loading) | iris |
-| `s03-window` | Depth-map camera move (WebGL, one image + depth map) | crossfade |
-| `s04-open` | Layered parallax | wipe up |
+| Page | What it is |
+|---|---|
+| `index.html` | **Website preview**: approved narrative and copy, CHIWIQ logo, four photographic scenes, Products (CROP, CIRP), Research (labelled future vision) and Contact. Every scene currently uses an **interim flattened photograph**, labelled on screen and in the manifest. |
+| `demo.html` | **Engine demo** with procedural placeholders: layered parallax, a 96-frame scroll sequence, a WebGL depth-map move, and iris/crossfade/wipe transitions. |
 
-Scenes overlap on one scroll timeline, so the next scene is already moving
-while it's revealed. Transitions are seamless, never hard cuts.
+Scenes overlap on one scroll timeline, so the next scene is already moving while it's
+revealed. Captions are gated so only one is ever visible, and they clear before a transition starts.
+
+Outstanding artwork and content: see `PRODUCTION-REQUIREMENTS.md`.
 
 ## Structure
 
 ```
-index.html              page + all copy (crawlable HTML; captions use data-in/data-out)
+index.html              website preview + all copy (crawlable HTML; captions use data-in/data-out)
+demo.html               engine demo (procedural placeholders)
+PRODUCTION-REQUIREMENTS.md  the single batch of outstanding masters and content
 src/chiwiq-parallax.js  the engine (no dependencies, ~24 KB unminified)
 src/main.js             boots the engine; prototype label and ?debug overlay
 src/styles.css          black, white and grayscale only
-assets/manifest.json    central asset manifest (scenes, layers, depths, cameras, transitions)
-assets/scenes/…         web-ready assets (see ASSET_SPEC.md)
+assets/manifest.json    website manifest (scenes, types, cameras, transitions, status)
+assets/manifest-demo.json   engine demo manifest
+assets/scenes/…         website assets (currently interim stills; see interim-provenance.json)
+assets/demo/…           placeholder assets for the engine demo
+assets/brand/           CHIWIQ logo (white for dark backgrounds, black for light)
 masters/                production masters from the creative team (not deployed)
 tools/make_placeholders.py   regenerates the placeholder art (procedural, no AI)
 tools/prep_assets.py         masters → web layers and depth maps (forces grayscale)
 tools/prep_sequence.sh       film → frame-sequence tiers + frames manifest (ffmpeg)
-tools/check_assets.py        validates sizes, alpha, grayscale, frame counts, budgets
+tools/prep_interim.py        references → graded interim stills (+ provenance record)
+tools/check_assets.py        validates sizes, alpha, grayscale, frame counts, budgets; lists interim scenes
+tools/browser_check.js       desktop / mobile / reduced-motion checks: errors, caption overlap,
+                             caption contrast, keyboard, headings, LCP, CLS, weight
 ASSET_SPEC.md           exact specification for the creative team
 ```
 

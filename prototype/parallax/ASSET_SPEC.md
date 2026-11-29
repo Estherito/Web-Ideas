@@ -1,5 +1,10 @@
 # CHIWIQ parallax: production asset specification
 
+> **Current state:** the website (`index.html`) runs on interim flattened stills built from
+> the supplied references (scene `type: "still"`, `status: "interim"`). Sections 2–3 describe
+> the final masters that replace them; the outstanding batch is listed in
+> `PRODUCTION-REQUIREMENTS.md`. Placeholder demo assets now live under `assets/demo/`.
+
 For the creative team delivering final photorealistic artwork. Everything here
 is what the engine expects; if a file matches this spec and is placed at the
 listed path, it appears on the site with **no code changes**.

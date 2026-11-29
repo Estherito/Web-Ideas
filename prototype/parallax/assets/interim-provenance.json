@@ -1,0 +1,189 @@
+{
+  "note": "Interim flattened stills from supplied references. Not final layers, film or depth maps.",
+  "scenes": {
+    "s01-horizon": {
+      "desktop": {
+        "file": "scenes/s01-horizon/desktop/still.webp",
+        "source": "masters/references/horizon-desktop.png",
+        "source_size": [
+          1672,
+          941
+        ],
+        "source_bit_depth": 8,
+        "crop_box": [
+          0,
+          0,
+          1672,
+          940
+        ],
+        "upscale": 1.148,
+        "grade": {
+          "black": 4,
+          "white": 251,
+          "grain_sigma": 2.2
+        },
+        "kb": 133
+      },
+      "mobile": {
+        "file": "scenes/s01-horizon/mobile/still.webp",
+        "source": "masters/references/horizon-mobile.png",
+        "source_size": [
+          941,
+          1672
+        ],
+        "source_bit_depth": 8,
+        "crop_box": [
+          0,
+          0,
+          940,
+          1672
+        ],
+        "upscale": 1.149,
+        "grade": {
+          "black": 4,
+          "white": 251,
+          "grain_sigma": 2.2
+        },
+        "kb": 144
+      }
+    },
+    "s02-threshold": {
+      "desktop": {
+        "file": "scenes/s02-threshold/desktop/still.webp",
+        "source": "masters/references/city-reference.png",
+        "source_size": [
+          1672,
+          941
+        ],
+        "source_bit_depth": 8,
+        "crop_box": [
+          0,
+          0,
+          1672,
+          940
+        ],
+        "upscale": 1.148,
+        "grade": {
+          "black": 4,
+          "white": 251,
+          "grain_sigma": 2.2
+        },
+        "kb": 159
+      },
+      "mobile": {
+        "file": "scenes/s02-threshold/mobile/still.webp",
+        "source": "masters/references/city-reference.png",
+        "source_size": [
+          1672,
+          941
+        ],
+        "source_bit_depth": 8,
+        "crop_box": [
+          671,
+          0,
+          1200,
+          941
+        ],
+        "upscale": 2.042,
+        "grade": {
+          "black": 4,
+          "white": 251,
+          "grain_sigma": 2.2
+        },
+        "kb": 111
+      }
+    },
+    "s03-window": {
+      "desktop": {
+        "file": "scenes/s03-window/desktop/still.webp",
+        "source": "masters/references/terrace-reference.png",
+        "source_size": [
+          1672,
+          941
+        ],
+        "source_bit_depth": 8,
+        "crop_box": [
+          0,
+          0,
+          1672,
+          940
+        ],
+        "upscale": 1.148,
+        "grade": {
+          "black": 4,
+          "white": 251,
+          "grain_sigma": 2.2
+        },
+        "kb": 128
+      },
+      "mobile": {
+        "file": "scenes/s03-window/mobile/still.webp",
+        "source": "masters/references/terrace-reference.png",
+        "source_size": [
+          1672,
+          941
+        ],
+        "source_bit_depth": 8,
+        "crop_box": [
+          772,
+          0,
+          1301,
+          941
+        ],
+        "upscale": 2.042,
+        "grade": {
+          "black": 4,
+          "white": 251,
+          "grain_sigma": 2.2
+        },
+        "kb": 95
+      }
+    },
+    "s04-open": {
+      "desktop": {
+        "file": "scenes/s04-open/desktop/still.webp",
+        "source": "masters/references/open-landscape-reference.png",
+        "source_size": [
+          1672,
+          941
+        ],
+        "source_bit_depth": 8,
+        "crop_box": [
+          0,
+          0,
+          1672,
+          940
+        ],
+        "upscale": 1.148,
+        "grade": {
+          "black": 4,
+          "white": 251,
+          "grain_sigma": 2.2
+        },
+        "kb": 117
+      },
+      "mobile": {
+        "file": "scenes/s04-open/mobile/still.webp",
+        "source": "masters/references/open-landscape-reference.png",
+        "source_size": [
+          1672,
+          941
+        ],
+        "source_bit_depth": 8,
+        "crop_box": [
+          655,
+          0,
+          1184,
+          941
+        ],
+        "upscale": 2.042,
+        "grade": {
+          "black": 4,
+          "white": 251,
+          "grain_sigma": 2.2
+        },
+        "kb": 85
+      }
+    }
+  }
+}

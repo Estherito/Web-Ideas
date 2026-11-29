@@ -103,3 +103,77 @@ html:not(.cx-ready) .cx-plate { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .cx-layer { transition: none; }
 }
+
+/* ======================================================================
+   Website preview (index.html)
+   ====================================================================== */
+.cx-skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--white); color: var(--black); padding: 8px 14px; font-family: var(--mono); font-size: 13px; }
+.cx-skip:focus { left: 8px; }
+
+/* navigation: white logo over imagery, black logo over light sections */
+.cx-nav {
+  position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: max(14px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) 14px max(20px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0) 100%); color: var(--white); transition: background 0.3s ease, color 0.3s ease; text-shadow: 0 1px 10px rgba(0,0,0,0.45);
+}
+.cx-brand { display: inline-flex; line-height: 0; }
+.cx-brand img { height: 26px; width: auto; }
+.cx-brand .logo-black { display: none; }
+.cx-nav ul { list-style: none; display: flex; gap: clamp(14px, 3vw, 32px); margin: 0; padding: 0; }
+.cx-nav a { color: inherit; text-decoration: none; font-size: 0.9375rem; }
+.cx-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+html.nav-light .cx-nav { background: rgba(255,255,255,0.94); color: var(--black); text-shadow: none; }
+html.nav-light .cx-brand .logo-white { display: none; }
+html.nav-light .cx-brand .logo-black { display: block; }
+
+/* captions over photography: one block per scene, always on a dark plate */
+.cx-plate { height: 68%; background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.3) 75%, rgba(0,0,0,0) 100%); }
+.cx-cap { pointer-events: auto; text-shadow: 0 1px 18px rgba(0,0,0,0.35); }
+.cx-cap.at-bottom-right { right: max(24px, 5vw); bottom: max(9vh, 64px); max-width: min(32rem, calc(100% - 48px)); }
+.cx-cap p { color: #e6e6e6; }
+.cx-cap .soft { color: #a6a6a6; }
+.cx-note { font-family: var(--mono); font-size: var(--t-label) !important; color: #bdbdbd !important; }
+.cx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.cx-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.6); color: var(--white); text-decoration: none; font-weight: 500; font-size: 1rem; text-shadow: none; }
+.cx-btn.primary { background: var(--white); color: var(--black); border-color: var(--white); }
+.cx-btn:hover { background: var(--white); color: var(--black); }
+
+/* honest status label for interim artwork (review builds) */
+.cx-status { position: absolute; z-index: 3; right: max(16px, env(safe-area-inset-right, 0px)); top: max(72px, calc(env(safe-area-inset-top, 0px) + 64px)); margin: 0;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; color: var(--white); background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.28);
+  padding: 5px 10px; border-radius: 6px; max-width: calc(100% - 32px); }
+
+/* content sections after the experience */
+.cx-section { padding: clamp(80px, 12vh, 140px) 0; scroll-margin-top: 64px; }
+.cx-section.light { background: var(--white); color: var(--black); }
+.cx-section.dark { background: var(--black); color: var(--white); }
+.cx-wrap { max-width: 1180px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.cx-eyebrow { font-family: var(--mono); font-size: var(--t-label); margin: 0 0 14px; color: var(--g6); }
+.cx-section.light .cx-eyebrow { color: #555555; }
+.cx-section h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.5rem); margin: 0 0 40px; max-width: 20ch; text-wrap: balance; }
+.cx-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.cx-card { border: 1px solid #d6d6d6; border-radius: 20px; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cx-card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.03em; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin: 0 0 8px; }
+.cx-card p { margin: 0 0 12px; color: #1f1f1f; }
+.cx-pending { font-family: var(--mono); font-size: var(--t-label); color: #555555 !important; border-top: 1px solid #e0e0e0; padding-top: 14px; margin-top: auto !important; }
+.cx-section.dark .cx-pending { color: #a6a6a6 !important; border-color: #2a2a2a; }
+.cx-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px; }
+.cx-list li { border-top: 1px solid #3a3a3a; padding-top: 20px; }
+.cx-list h3 { font-family: var(--display); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 10px; }
+.cx-list p { margin: 0; color: #cfcfcf; }
+.cx-lead { font-size: 1.125rem; max-width: 42rem; color: #1f1f1f; margin: -16px 0 24px; }
+.cx-footer { background: var(--white); color: var(--black); border-top: 1px solid #e0e0e0; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+  padding: 28px max(24px, env(safe-area-inset-right, 0px)) max(28px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px)); }
+.cx-footer img { height: 22px; width: auto; }
+.cx-footer p { margin: 0; font-family: var(--mono); font-size: var(--t-label); color: #555555; }
+
+@media (max-width: 760px) {
+  .cx-brand img { height: 22px; }
+  .cx-nav ul { gap: 14px; }
+  .cx-nav a { font-size: 0.875rem; }
+  .cx-cap.at-bottom-right, .cx-cap.at-bottom-left { left: 20px; right: 20px; bottom: max(7vh, 48px); max-width: none; }
+  .cx-plate { height: 82%; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.78) 45%, rgba(0,0,0,0.35) 78%, rgba(0,0,0,0) 100%); }
+  .cx-status { left: 16px; right: auto; }
+}
+html:not(.cx-ready) .cx-status { display: none; }
+html.nav-solid .cx-nav { background: rgba(0,0,0,0.94); text-shadow: none; }

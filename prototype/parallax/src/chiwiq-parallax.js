@@ -117,12 +117,14 @@
       return { node: node, a: parseFloat(node.dataset.in), b: parseFloat(node.dataset.out || "1") };
     });
   }
-  Captions.prototype.update = function (p, reduced) {
+  /** gate: 0..1 multiplier — 0 while this scene is still being revealed or is being covered. */
+  Captions.prototype.update = function (p, reduced, gate) {
     for (var i = 0; i < this.items.length; i++) {
       var c = this.items[i];
       var fade = Math.min(0.06, (c.b - c.a) / 3);
       var o = clamp((p - c.a) / fade) * clamp((c.b - p) / fade);
       if (c.b >= 1 && p >= c.b) o = 1; // last caption of a scene stays until the scene leaves
+      o *= gate === undefined ? 1 : gate;
       c.node.style.opacity = o.toFixed(3);
       c.node.style.transform = reduced ? "none" : "translate3d(0," + ((1 - o) * 18).toFixed(1) + "px,0)";
       c.node.style.visibility = o > 0.001 ? "visible" : "hidden";
@@ -347,7 +349,16 @@
   };
   DepthScene.prototype.release = function () {};
 
-  var TYPES = { layers: LayersScene, sequence: SequenceScene, depth: DepthScene };
+  /** One flattened photograph with a gentle camera (interim or final single-image scenes). */
+  function StillScene(def, ctx) {
+    var d = Object.assign({}, def, { layers: [{ id: "image", depth: 1, src: def.src }] });
+    if (d.overscan === undefined) d.overscan = 0.08;
+    LayersScene.call(this, d, ctx);
+    this.media.classList.add("cx-still");
+  }
+  StillScene.prototype = Object.create(LayersScene.prototype);
+
+  var TYPES = { layers: LayersScene, still: StillScene, sequence: SequenceScene, depth: DepthScene };
 
   // ------------------------------------------------------------------ transitions (applied to the incoming scene)
   function applyReveal(node, enter, m, env) {
@@ -356,7 +367,7 @@
     var t = easeInOut(clamp(m));
     var type = env.reduced ? "crossfade" : enter.type;
     if (type === "iris") {
-      var o = enter.origin || [0.5, 0.5];
+      var o = (env.mobile && enter.originMobile) || enter.origin || [0.5, 0.5];
       var r = (t * 120).toFixed(2), f = 6;
       var g = "radial-gradient(circle at " + o[0] * 100 + "% " + o[1] * 100 + "%, #000 " + Math.max(0, r - f) + "vmax, transparent " + r + "vmax)";
       st.webkitMaskImage = st.maskImage = g; st.opacity = "";
@@ -400,6 +411,12 @@
         if (!S) { console.warn("Unknown scene type", def.type); return; }
         var scene = new S(def, ctx);
         node.insertBefore(scene.media, node.firstChild);
+        if (def.status && def.status !== "final" && self.opts.showStatus !== false) {
+          var chip = el("p", "cx-status", node);
+          chip.textContent = def.statusNote || "Interim artwork";
+          chip.dataset.status = def.status;
+          scene.chip = chip;
+        }
         node.style.zIndex = String(i + 1);
         self.scenes.push({ def: def, node: node, impl: scene, captions: new Captions(node), start: 0, end: 0, enterLen: 0 });
       });
@@ -487,7 +504,12 @@
       if (!visible) continue;
       applyReveal(s.node, i > 0 ? s.def.enter : null, s.enterLen ? (y - s.start) / s.enterLen : 1, this.env);
       var status = s.impl.update(p, state);
-      s.captions.update(p, this.env.reduced);
+      // caption gate: wait for this scene's reveal to finish, and clear before the next one begins
+      var revealIn = s.enterLen ? clamp((y - s.start - s.enterLen * 0.75) / (s.enterLen * 0.25)) : 1;
+      var revealOut = next && next.enterLen ? 1 - clamp((y - (next.start - next.enterLen * 0.15)) / (next.enterLen * 0.3)) : 1;
+      var gate = Math.min(revealIn, revealOut);
+      s.captions.update(p, this.env.reduced, gate);
+      if (s.impl.chip) s.impl.chip.style.opacity = gate.toFixed(3);
       info.push({ id: s.def.id, label: s.def.label, type: s.def.type, p: p, status: status, entering: s.enterLen && y < s.start + s.enterLen ? s.def.enter.type : null });
     }
     if (this.onUpdate) this.onUpdate(info, this);

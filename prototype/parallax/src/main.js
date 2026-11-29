@@ -18,7 +18,8 @@
     track: document.getElementById("track"),
     stage: document.getElementById("stage"),
     assetsBase: "assets/",
-    manifest: "manifest.json",
+    manifest: document.getElementById("track").dataset.manifest || "manifest.json",
+    showStatus: document.getElementById("track").dataset.status !== "off",
     onUpdate: function (info, eng) {
       var now = performance.now();
       fps = fps * 0.9 + (1000 / Math.max(1, now - last)) * 0.1;
@@ -30,6 +31,7 @@
         text = top.entering ? "Transition · " + top.entering + " reveal" : top.label;
         if (!top.entering && top.type === "sequence") text += " · " + top.status.split(" · ")[0];
       }
+      if (!document.body.hasAttribute("data-legend")) text = "";
       if (text !== lastLegend) {
         lastLegend = text;
         legend.hidden = !text;
@@ -50,4 +52,30 @@
     console.error("Parallax engine failed to start; showing static fallback.", err);
   });
   window.__cx = engine;
+})();
+
+/* Navigation tone: white logo over imagery and dark sections, black logo over light sections. */
+(function () {
+  var nav = document.getElementById("nav");
+  if (!nav || !document.elementsFromPoint) return;
+  var raf = 0;
+  function check() {
+    raf = 0;
+    var light = false, solid = false;
+    var stack = document.elementsFromPoint(window.innerWidth / 2, Math.min(40, nav.offsetHeight / 2));
+    for (var i = 0; i < stack.length; i++) {
+      if (nav.contains(stack[i])) continue;
+      var t = stack[i].closest("[data-tone]");
+      light = !!t && t.dataset.tone === "light";
+      solid = !!t && !t.closest(".cx-track");
+      break;
+    }
+    document.documentElement.classList.toggle("nav-light", light);
+    document.documentElement.classList.toggle("nav-solid", solid && !light);
+  }
+  window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  window.addEventListener("resize", check);
+  check();
+  var y = document.getElementById("year");
+  if (y) y.textContent = String(new Date().getFullYear());
 })();

@@ -5,7 +5,10 @@ Checks every referenced file exists, its dimensions and format, strict
 grayscale (R=G=B), alpha on layers above the background, sequence frame counts
 against keys, and per-scene / mobile weight budgets.
 
-    python3 tools/check_assets.py        # exit code 1 if anything fails
+    python3 tools/check_assets.py                      # website manifest
+    python3 tools/check_assets.py manifest-demo.json   # engine demo manifest
+Exit code 1 if anything fails. Scenes whose status is not "final" are listed as
+interim so temporary artwork is never mistaken for production assets.
 """
 from __future__ import annotations
 
@@ -56,15 +59,23 @@ def check_image(rel: str, form: str | None, need_alpha: bool | None, exact=None)
 
 
 def main():
-    m = json.loads((ASSETS / "manifest.json").read_text())
+    name = sys.argv[1] if len(sys.argv) > 1 else "manifest.json"
+    m = json.loads((ASSETS / name).read_text())
+    print(f"manifest: {name}")
     ids = set()
+    interim = []
     for s in m["scenes"]:
         sid, t = s["id"], s["type"]
         if sid in ids:
             problems.append(f"duplicate scene id {sid}")
         ids.add(sid)
         size = 0
-        if t == "layers":
+        if s.get("status", "final") != "final":
+            interim.append(f"{sid}: {s.get('statusNote', s['status'])}")
+        if t == "still":
+            for form in ("desktop", "mobile"):
+                size += check_image(s["src"][form], form, need_alpha=False)
+        elif t == "layers":
             for i, L in enumerate(s["layers"]):
                 for form in ("desktop", "mobile"):
                     size += check_image(L["src"][form], form, need_alpha=(i > 0) or None if i else False)
@@ -107,11 +118,13 @@ def main():
         if t != "sequence" and size / 1e6 > BUDGET_MB["scene"] * 2:
             warnings.append(f"{sid}: {size / 1e6:.1f} MB across desktop+mobile (budget {BUDGET_MB['scene']} MB per form)")
         print(f"checked {sid} ({t})")
+    for i in interim:
+        print("INTERIM", i)
     for w in warnings:
         print("WARN ", w)
     for p in problems:
         print("FAIL ", p)
-    print(f"\n{len(problems)} problem(s), {len(warnings)} warning(s)")
+    print(f"\n{len(problems)} problem(s), {len(warnings)} warning(s), {len(interim)} interim scene(s)")
     sys.exit(1 if problems else 0)
 
 

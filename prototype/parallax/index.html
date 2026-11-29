@@ -3,35 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CHIWIQ Parallax Prototype</title>
-  <meta name="description" content="CHIWIQ immersive parallax engine prototype with monochrome placeholder artwork.">
+  <title>CHIWIQ: Intelligence Without Limits</title>
+  <meta name="description" content="CHIWIQ builds intelligence to help people see further and make better decisions. CROP for retail, CIRP for restaurants.">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="assets/scenes/s01-horizon/desktop/still.webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="assets/scenes/s01-horizon/mobile/still.webp" media="(max-width: 760px)">
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-  <header class="cx-bar">
-    <a class="cx-logo" href="#top" aria-label="CHIWIQ">CHIWIQ</a>
-    <span class="cx-proto">Prototype · placeholder art</span>
+  <a class="cx-skip" href="#products">Skip to products</a>
+
+  <header class="cx-nav" id="nav">
+    <a class="cx-brand" href="#top" aria-label="CHIWIQ home">
+      <img class="logo-white" src="assets/brand/chiwiq-white.svg" alt="CHIWIQ" width="120" height="29">
+      <img class="logo-black" src="assets/brand/chiwiq-black.svg" alt="" aria-hidden="true" width="120" height="29">
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="top">
-    <!-- The experience. Copy lives here (crawlable); artwork comes from assets/manifest.json. -->
-    <div class="cx-track" id="track">
+    <div class="cx-track" id="track" data-manifest="manifest.json">
       <div class="cx-stage" id="stage">
 
         <section class="cx-scene" data-scene="s01-horizon" aria-labelledby="s01-h">
           <div class="cx-plate"></div>
           <div class="cx-captions">
-            <div class="cx-cap at-bottom-left" data-in="0" data-out="0.42">
-              <p class="cx-kicker">01 · Layered parallax · 6 layers</p>
-              <h1 id="s01-h">What if you knew before it happened?</h1>
-            </div>
-            <div class="cx-cap at-bottom-left" data-in="0.48" data-out="1">
-              <h2>Every livelihood begins with <span class="soft">a view of what's possible.</span></h2>
-              <p>Placeholder copy. The camera dollies toward the horizon while each layer moves at its own depth.</p>
+            <div class="cx-cap at-bottom-left" data-in="0" data-out="1">
+              <h1 id="s01-h">Intelligence Without Limits.</h1>
+              <p>Every ambition begins with a person. We build intelligence to help people see further and make better decisions.</p>
             </div>
           </div>
         </section>
@@ -39,13 +47,10 @@
         <section class="cx-scene" data-scene="s02-threshold" aria-labelledby="s02-h">
           <div class="cx-plate"></div>
           <div class="cx-captions">
-            <div class="cx-cap at-bottom-left" data-in="0.1" data-out="0.26">
-              <p class="cx-kicker">02 · Image sequence · 96 frames</p>
-              <h2 id="s02-h">Scroll moves time.</h2>
-              <p>Placeholder copy. The film holds still while this text is read, then moves again.</p>
-            </div>
-            <div class="cx-cap at-bottom-left" data-in="0.6" data-out="0.76">
-              <h2>Not every risk <span class="soft">comes with a warning.</span></h2>
+            <div class="cx-cap at-bottom-left" data-in="0.05" data-out="1">
+              <h2 id="s02-h">See what matters.</h2>
+              <p>Behind every business are decisions, responsibilities and livelihoods.</p>
+              <p><strong>CROP</strong> helps retailers understand sales and business performance. <strong>CIRP</strong> connects restaurant operations, from ordering to the kitchen.</p>
             </div>
           </div>
         </section>
@@ -53,20 +58,25 @@
         <section class="cx-scene" data-scene="s03-window" aria-labelledby="s03-h">
           <div class="cx-plate"></div>
           <div class="cx-captions">
-            <div class="cx-cap at-bottom-left" data-in="0.12" data-out="0.82">
-              <p class="cx-kicker">03 · Depth map · one image, one depth map</p>
-              <h2 id="s03-h">Understanding <span class="soft">changes how you see a room.</span></h2>
-              <p>Placeholder copy. A single still becomes a slow camera move, driven by its depth map.</p>
+            <div class="cx-cap at-bottom-left" data-in="0.05" data-out="1">
+              <p class="cx-kicker">Research · future vision</p>
+              <h2 id="s03-h">Understand today. <span class="soft">Anticipate tomorrow.</span></h2>
+              <p>We are exploring computer vision, digital twins and predictive intelligence to help people understand the physical world and act with greater confidence.</p>
+              <p class="cx-note">These are research directions, not released features.</p>
             </div>
           </div>
         </section>
 
         <section class="cx-scene" data-scene="s04-open" aria-labelledby="s04-h">
-          <div class="cx-plate top"></div>
+          <div class="cx-plate"></div>
           <div class="cx-captions">
-            <div class="cx-cap at-top-left on-light" data-in="0.2" data-out="1">
-              <p class="cx-kicker">04 · Layered parallax · wipe transition</p>
-              <h2 id="s04-h">They say the sky is the limit. <span class="soft">We believe it's our starting point.</span></h2>
+            <div class="cx-cap at-bottom-left" data-in="0.05" data-out="1">
+              <h2 id="s04-h">The sky is our starting point.</h2>
+              <p>Intelligence should expand what people can do.</p>
+              <div class="cx-actions">
+                <a class="cx-btn primary" href="#products">Explore CROP and CIRP</a>
+                <a class="cx-btn" href="#contact">Get in touch</a>
+              </div>
             </div>
           </div>
         </section>
@@ -74,20 +84,53 @@
       </div>
     </div>
 
-    <section class="cx-after" aria-labelledby="after-h">
-      <h2 id="after-h">Intelligence Without Limits.</h2>
-      <p>This is the CHIWIQ parallax engine prototype. All artwork is temporary monochrome placeholder art, drawn procedurally. Final photorealistic assets replace the files listed in <code>ASSET_SPEC.md</code> without changes to the engine.</p>
-      <ul>
-        <li>Scene 01 demonstrates layered parallax (6 depth layers, keyframed camera, subtle pointer drift on desktop).</li>
-        <li>Scene 02 demonstrates a scroll-controlled image sequence (96 frames, holds for reading, progressive loading).</li>
-        <li>Scene 03 demonstrates a depth-map camera move rendered in WebGL.</li>
-        <li>Transitions: 01→02 iris reveal, 02→03 crossfade, 03→04 wipe. The incoming scene is already moving while it is revealed.</li>
-      </ul>
-      <p>Add <code>?debug</code> to the address to see layer outlines and live engine state.</p>
+    <section class="cx-section light" id="products" data-tone="light" aria-labelledby="products-h">
+      <div class="cx-wrap">
+        <p class="cx-eyebrow">Products · available now</p>
+        <h2 id="products-h">Built for the businesses people depend on.</h2>
+        <div class="cx-cards">
+          <article class="cx-card" aria-labelledby="crop-h">
+            <p class="cx-eyebrow">Retail</p>
+            <h3 id="crop-h">CROP</h3>
+            <p>CROP helps retailers understand sales and business performance: managing sales, analysing business information, identifying potential losses and making informed decisions.</p>
+            <p class="cx-pending">Product screenshots will be added here.</p>
+          </article>
+          <article class="cx-card" aria-labelledby="cirp-h">
+            <p class="cx-eyebrow">Restaurants</p>
+            <h3 id="cirp-h">CIRP</h3>
+            <p>CIRP connects restaurant operations, from ordering to the kitchen: self-service kiosks, digital ordering, kitchen dashboards, cash management and business intelligence in one system.</p>
+            <p class="cx-pending">Product screenshots will be added here.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cx-section dark" id="research" data-tone="dark" aria-labelledby="research-h">
+      <div class="cx-wrap">
+        <p class="cx-eyebrow">Research · future vision · not released features</p>
+        <h2 id="research-h">Understanding the physical world.</h2>
+        <ul class="cx-list">
+          <li><h3>Computer vision</h3><p>Exploring how cameras could help people notice what matters in their operations, such as stock, queues and safety, without replacing human judgement.</p></li>
+          <li><h3>Digital twins</h3><p>Researching live models of real places that can be explored and questioned, an idea we call Reality as an API.</p></li>
+          <li><h3>Predictive intelligence</h3><p>Studying how patterns in everyday operations could signal problems earlier, so people can act with more confidence.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cx-section light" id="contact" data-tone="light" aria-labelledby="contact-h">
+      <div class="cx-wrap">
+        <p class="cx-eyebrow">Contact</p>
+        <h2 id="contact-h">Get in touch.</h2>
+        <p class="cx-lead">For CROP or CIRP demonstrations, partnerships and general enquiries.</p>
+        <p class="cx-pending">Verified contact details will be published here before launch.</p>
+      </div>
     </section>
   </main>
 
-  <div class="cx-legend" id="legend" hidden aria-live="off"><span class="dot"></span><span id="legend-text"></span></div>
+  <footer class="cx-footer" data-tone="light">
+    <img src="assets/brand/chiwiq-black.svg" alt="CHIWIQ" width="110" height="27">
+    <p>Intelligence Without Limits. © <span id="year">2026</span> CHIWIQ</p>
+  </footer>
 
   <script src="src/chiwiq-parallax.js"></script>
   <script src="src/main.js"></script>
